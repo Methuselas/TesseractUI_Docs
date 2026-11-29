@@ -19,3 +19,16 @@ A user grants capabilities through authoritative configuration. The Host enforce
 A Development Workspace Agent might have a configured project environment, a default local model and appropriate permissions. A separate Agent might provide a different working environment. Neither needs an Avatar to be productive. Future Cast selection would let users add personal identity and role guidance independently of the working environment.
 
 **Status:** durable Agent and conversation lifecycle foundations exist. AAA casting and broader Agent orchestration remain incomplete. Changing providers must respect actual session and capability contracts.
+
+## Current development build
+
+Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
+
+**Agent management** — Reusable Agents are listed independently of their selected models.
+
+[![Agents settings list showing configured Agents and their model bindings](../../assets/TesseractUI_Agents_Page.png)](../../assets/TesseractUI_Agents_Page.png)
+
+**Agent configuration** — Saved instructions, model binding and Tool access belong to the Agent configuration.
+
+[![Edit Agent screen with instructions, model selection and Tool access](../../assets/TesseractUI_Agent_Settings.png)](../../assets/TesseractUI_Agent_Settings.png)
+

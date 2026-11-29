@@ -19,3 +19,12 @@ Consider an Agent helping with software development. A language-specific Skill c
 The design separates reusable competence from the Engine that happens to use it. Future competence-history or Skillset Memory features require their own approved design and provenance rules; they are not implied by package discovery.
 
 **Status:** first Skill Commodity slice implemented, with broader functional qualification and integration required for Alpha. Richer learning and Memory interoperability remain future work.
+
+## Current development build
+
+Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
+
+**Skill Library** — Installed SkillForge packages, searchable entries and Skill hints.
+
+[![Skills settings showing four installed SkillForge packages and discovery controls](../assets/TesseractUI_Skills_Page.png)](../assets/TesseractUI_Skills_Page.png)
+

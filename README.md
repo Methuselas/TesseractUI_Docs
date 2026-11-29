@@ -102,3 +102,7 @@ Models will change. Capabilities will expand. Hardware will improve.
 Your work, knowledge and continuity should remain yours.
 
 **The Agent is the application. The model is the engine of thought.**
+
+## Workbench showcase
+
+[See the current development build and eight additional screenshots on the project website](https://methuselas.github.io/TesseractUI_Docs/#showcase). The gallery shows the Workbench, Models, Agents, Skills, web search and runtime logs. Screenshots are pre-alpha previews, not release qualification evidence.

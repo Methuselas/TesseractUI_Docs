@@ -16,6 +16,10 @@ TesseractUI is building a local-first AI environment where Agents, conversations
 
 **Secondary action:** Discover the architecture → [Architecture](architecture/Overview.md)
 
+## Inside TesseractUI
+
+**See the Workbench in action.** Real screenshots from the current desktop development build show conversations, Models, Agents, Skills, web search and runtime logs. [Open the screenshot showcase](https://methuselas.github.io/TesseractUI_Docs/#showcase). Screenshots are pre-alpha previews, not proof of release readiness.
+
 ## What makes it different?
 
 ### Keep the work. Change the engine.
@@ -90,4 +94,4 @@ If you find it useful and have something to spare, a voluntary contribution help
 
 ## Website builder notes (not public copy)
 
-Suggested section order: hero, three differentiators, five concepts, VCM, capabilities, local/remote inference, development status, documentation links and optional support. Use the approved current application screenshots when available; label any concept mockups as such. The diagrams in the architecture pages can be redrawn for the website. The optional donation link and owner-supplied QR code are included. Add actual download and external repository links when established. The approved README above can serve as the GitHub entry point; this page is the shorter website counterpart.
+Suggested section order: hero, Workbench screenshot showcase, three differentiators, five concepts, VCM, capabilities, local/remote inference, development status, documentation links and optional support. Use the existing original application screenshots in `assets/`; label them as pre-alpha development builds. The diagrams in the architecture pages can be redrawn for the website. The optional donation link and owner-supplied QR code are included. Add actual download and external repository links when established. The approved README above can serve as the GitHub entry point; this page is the shorter website counterpart.

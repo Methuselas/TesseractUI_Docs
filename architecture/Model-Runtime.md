@@ -28,3 +28,20 @@ An Agent's identity and durable work are not the model's native inference sessio
 Local inference competes for hardware resources. Resident model weights, inference buffers, active context/KV cache and system RAM needs must be considered. Model-specific serving and GPU mechanisms remain outside the domain-neutral Exec core. VCM manages semantic context; physical KV-cache placement is a separate concern.
 
 **Status:** working development foundation, with provider qualification, tuning controls and reliable server setup still required before public Alpha. The preferred future default is managed llama-server; a usable external server configuration is acceptable for the initial Alpha.
+
+## Current development build
+
+Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
+
+**Model management** — Configured inference profiles and connection status in one place.
+
+[![Models settings list showing local and provider-backed profiles and connection checks](../assets/TesseractUI_Models_Page.png)](../assets/TesseractUI_Models_Page.png)
+
+**Provider selection** — The development build’s Add Model menu lists local and external inference options.
+
+[![Add Model dialog with Codex, Claude Code, Anthropic API, OpenCode, Antigravity and Tesseract](../assets/TesseractUI_Supported_Models.png)](../assets/TesseractUI_Supported_Models.png)
+
+**Model configuration** — Provider-specific model, approval and sandbox settings shown for a Codex profile.
+
+[![Edit Codex Model screen showing provider-specific configuration fields](../assets/TesseractUI_Model_Settings.png)](../assets/TesseractUI_Model_Settings.png)
+

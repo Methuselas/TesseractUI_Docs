@@ -25,3 +25,12 @@ Exec does not interpret the meaning of a user's message, a Skill, an Avatar, a p
 This distinction prevents each new capability from creating a second scheduler. A future Team Lead may decide how to decompose a project, but the underlying mechanics of scheduling and messaging remain shared.
 
 **Status:** implemented foundation. Product workflows using the substrate are at different stages of integration; the presence of an execution mechanism does not establish that every proposed feature is operational.
+
+## Current development build
+
+Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
+
+**Runtime logs** — Filterable runtime events and connection diagnostics for troubleshooting.
+
+[![Logs screen with event severity, subsystem, provider and diagnostic details](../assets/TesseractUI_Logs.png)](../assets/TesseractUI_Logs.png)
+

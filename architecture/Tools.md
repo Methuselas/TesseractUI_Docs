@@ -23,3 +23,12 @@ A Skill may guide a model in using a Tool, but it does not expand the Agent's pe
 The long-term aim is to give local models useful capabilities comparable to those provided by frontier environments while allowing supported frontier models to use Tesseract's own capabilities. Tool schemas and results themselves cost context, so claims of efficiency require measurement.
 
 **Status:** Tool Commodity and several mediated operations have implemented foundations. Provider-specific delivery, additional capabilities, integration and usability remain incomplete. This is not a promise of universal sandboxing or of identical Tool support across providers.
+
+## Current development build
+
+Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
+
+**Built-in web search** — Configure available search engines separately from Agent permissions.
+
+[![Web search settings with an Add search engines dialog](../assets/TesseractUI_Built-in_Web_Search.png)](../assets/TesseractUI_Built-in_Web_Search.png)
+
