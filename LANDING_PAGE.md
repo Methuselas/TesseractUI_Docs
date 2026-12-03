@@ -64,9 +64,11 @@ VCM manages four layers: active model context, a warm RAM cache, durable summari
 
 ## Build capabilities once. Reuse them everywhere.
 
-Tools perform operations. Skills guide the approach. DataTypes provide a common way to understand artifacts. The runtime manages authority, execution and resources.
+Libraries provide reusable, versioned implementations. Tools expose authorized operations to Agents. Skills guide the approach. DataTypes provide a common way to understand artifacts. The runtime manages authority, execution and resources.
 
-[Tools](architecture/Tools.md) · [Skills](architecture/Skills.md) · [DataTypes](architecture/DataTypes.md)
+The planned independent SDK will enable contributors to build, test and share modular Libraries, supporting both built-in and dynamically hosted providers. Dynamic extension hosting is in architectural design, not an available feature.
+
+[Libraries](architecture/Overview.md#responsibilities) · [Tools](architecture/Tools.md) · [Skills](architecture/Skills.md) · [DataTypes](architecture/DataTypes.md)
 
 ## Local-first, not local-only
 
