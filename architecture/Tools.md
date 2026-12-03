@@ -32,6 +32,8 @@ The pilot was qualified with llama-swap and qwen3.8-27b-coder. It is off by defa
 
 ## Current development build
 
+Consecutive calls appear in a collapsible Tools group with counts and status. Open a call to inspect its recorded input, output, and duration when available. Provider-exposed thinking has its own group, and assistant messages stay in conversation order.
+
 Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
 
 **Built-in web search** — Configure available search engines separately from Agent permissions.

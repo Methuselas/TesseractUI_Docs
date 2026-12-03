@@ -12,7 +12,7 @@ Conversation Trash is integrated in development builds: deleted conversations go
 
 Local models can run workspace commands with managed background jobs that continue across turns. Development source also includes an opt-in pilot for two independent Workspace reads or globs on a supported Local model. Development builds can be reached from a phone browser.
 
-Current work includes grouping tool calls and thinking in conversations, structured spreadsheet reading, and overall usability.
+Conversation view now groups consecutive tool calls and provider-exposed thinking. Current work includes structured spreadsheet reading and overall usability.
 
 ## Before the first public Alpha
 
