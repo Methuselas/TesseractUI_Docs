@@ -10,9 +10,9 @@ Virtual Context Management is the default for Local conversations, and a stabili
 
 Conversation Trash is integrated in development builds: deleted conversations go to a recycle bin with restore, permanent deletion, Empty Trash and automatic purge after 30 days.
 
-Tool execution for Local models now includes workspace commands with managed background jobs that continue across turns. Development builds can also be reached from a phone browser.
+Local models can run workspace commands with managed background jobs that continue across turns. Development source also includes an opt-in pilot for two independent Workspace reads or globs on a supported Local model. Development builds can be reached from a phone browser.
 
-Current work continues on Tools, DataTypes (structured spreadsheet reading) and overall usability.
+Current work includes grouping tool calls and thinking in conversations, structured spreadsheet reading, and overall usability.
 
 ## Before the first public Alpha
 

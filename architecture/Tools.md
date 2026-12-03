@@ -24,6 +24,12 @@ The long-term aim is to give local models useful capabilities comparable to thos
 
 **Status:** Tool Commodity and several mediated operations have implemented foundations. Local models can read and edit workspace files and, with Full access and an assigned folder, run commands: foreground commands up to ten minutes, and managed background jobs whose output can be followed across turns. Provider-specific delivery, additional capabilities, integration and usability remain incomplete. This is not a promise of universal sandboxing or of identical Tool support across providers.
 
+### Parallel Workspace pilot
+
+Development source includes an opt-in Windows pilot for exactly two independent Workspace read or glob calls in the same native tool round. It requires an authorized workspace, active Virtual Context Management, and a resident Local model that reports native parallel tool support and a known context window. Eligible calls share one model continuation, with both results paired and recorded in the original call order. Other valid batches use serial execution.
+
+The pilot was qualified with llama-swap and qwen3.8-27b-coder. It is off by default. Start an isolated development host with `TESSERACT_LOCAL_PARALLEL_TOOLS=1` to opt in.
+
 ## Current development build
 
 Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
