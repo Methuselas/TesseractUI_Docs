@@ -22,7 +22,7 @@ A Skill may guide a model in using a Tool, but it does not expand the Agent's pe
 
 The long-term aim is to give local models useful capabilities comparable to those provided by frontier environments while allowing supported frontier models to use Tesseract's own capabilities. Tool schemas and results themselves cost context, so claims of efficiency require measurement.
 
-**Status:** Tool Commodity and several mediated operations have implemented foundations. Provider-specific delivery, additional capabilities, integration and usability remain incomplete. This is not a promise of universal sandboxing or of identical Tool support across providers.
+**Status:** Tool Commodity and several mediated operations have implemented foundations. Local models can read and edit workspace files and, with Full access and an assigned folder, run commands: foreground commands up to ten minutes, and managed background jobs whose output can be followed across turns. Provider-specific delivery, additional capabilities, integration and usability remain incomplete. This is not a promise of universal sandboxing or of identical Tool support across providers.
 
 ## Current development build
 

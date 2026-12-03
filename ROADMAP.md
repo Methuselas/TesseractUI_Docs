@@ -6,7 +6,13 @@
 
 ## Current work
 
-Virtual Context Management is being developed and qualified for reliable Local operation, bounded historical retrieval, adaptive resources and structural scalability. Conversation Trash and permanent purge are being developed in an isolated workstream; integration follows VCM acceptance. Reversible conversation deletion already has a backend foundation, but the complete user-facing recycle-bin lifecycle is not yet available.
+Virtual Context Management is the default for Local conversations, and a stabilization pass covering failure reporting, memory accounting and summary cost was integrated in December 2026. Qualification continues for bounded historical retrieval and structural scalability, and summary cost on local reasoning models remains a known limitation.
+
+Conversation Trash is integrated in development builds: deleted conversations go to a recycle bin with restore, permanent deletion, Empty Trash and automatic purge after 30 days.
+
+Tool execution for Local models now includes workspace commands with managed background jobs that continue across turns. Development builds can also be reached from a phone browser.
+
+Current work continues on Tools, DataTypes (structured spreadsheet reading) and overall usability.
 
 ## Before the first public Alpha
 
@@ -22,11 +28,11 @@ Virtual Context Management is being developed and qualified for reliable Local o
 | Inference server configuration | Reliable external server configuration at minimum; managed llama-server is the preferred default experience |
 | Integrated usability | Ordinary setup and usage work without developer intervention |
 
-Trash is the first integration priority following VCM. Tools, Skills, DataTypes and the remaining usability work follow the established priorities. The Alpha is an acceptance boundary, not a label for an internal checkpoint.
+With VCM stabilization and Trash integrated, Tools, Skills, DataTypes and the remaining usability work follow the established priorities. Integration in a development build is not the same as meeting the Alpha outcome above. The Alpha is an acceptance boundary, not a label for an internal checkpoint.
 
 ## Longer-term direction
 
-AAA conversation casting, persistent Avatar identities, Archetypes, unified Memory and functional Teams are important design goals. They are not announced as first-Alpha features. Broader provider integration, remote/mobile experience, deeper artifact support and hardware-specific optimization will be evaluated as the foundation matures.
+AAA conversation casting, persistent Avatar identities, Archetypes, unified Memory and functional Teams are important design goals. They are not announced as first-Alpha features. Broader provider integration, a fuller remote/mobile experience beyond browser access, deeper artifact support and hardware-specific optimization will be evaluated as the foundation matures.
 
 ## How progress is communicated
 

@@ -79,7 +79,7 @@ These are future capabilities, not currently available product features.
 
 ## Development status
 
-The runtime, desktop interface, conversation lifecycle and inference integration have working development foundations. VCM and permanent conversation deletion are active development efforts. Tools, Skills, DataTypes, tuning controls, Settings and server configuration require further integration before the first public Alpha. AAA, unified Memory and functional Teams remain future work.
+The runtime, desktop interface, conversation lifecycle and inference integration have working development foundations. VCM is the default for Local conversations, with its stabilization work integrated and further qualification continuing. Conversation Trash, with restore and permanent purge, is integrated in development builds. Tools, Skills, DataTypes, tuning controls, Settings and server configuration require further integration before the first public Alpha. AAA, unified Memory and functional Teams remain future work.
 
 No public release date is promised. The first Alpha will be a product people can use without a developer standing by to repair ordinary workflows.
 

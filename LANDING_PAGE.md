@@ -54,7 +54,7 @@ Together, these concepts make it possible to separate what the AI does, who it i
 
 **A bigger window isn't the whole answer.**
 
-VCM is being developed to manage four layers: active model context, a warm RAM cache, durable summaries and exact history. The original records remain authoritative. Summaries and indexes help find and present the right information without pretending that every token must stay resident forever.
+VCM manages four layers: active model context, a warm RAM cache, durable summaries and exact history. The original records remain authoritative. Summaries and indexes help find and present the right information without pretending that every token must stay resident forever.
 
 [See how VCM works](architecture/Virtual-Context-Management.md)
 

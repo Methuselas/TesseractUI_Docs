@@ -40,7 +40,7 @@ No. Selecting a remote provider may send that provider the context needed for in
 
 ## Can I permanently delete conversations?
 
-The complete recycle-bin lifecycle is in development: restore, permanent deletion, Empty Trash and automatic purge after 30 days. Local recovery backups are distinct from active-data purge and may retain historical data.
+In development builds, yes. Deleted conversations go to Trash, where they can be restored, deleted permanently or removed with Empty Trash; conversations left in Trash are purged automatically after 30 days. Local recovery backups are distinct from active-data purge and may retain historical data.
 
 ## Can I use Teams or Avatars now?
 
