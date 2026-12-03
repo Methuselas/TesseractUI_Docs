@@ -1,6 +1,6 @@
 # TesseractUI
 
-### Your Agents. Your Models. Your Data.
+### Amplify intelligence. Empower creativity. Build together.
 
 **Development preview · Pre-alpha · Local-first · Model-independent**
 
@@ -10,7 +10,13 @@ TesseractUI is a durable AI application and Agent runtime. It is being built aro
 
 Rather than building another chat frontend around a particular language model, TesseractUI places models inside a persistent working environment. Local and remote inference, conversation history, identity, tools and reusable competence are separate parts of that environment.
 
-This repository introduces the project and its architecture. **TesseractUI is still in development; it is not yet a public Alpha or a ready-to-use product.** The pages distinguish existing foundations from intended functionality.
+This repository introduces the project and its architecture. **TesseractUI is still in development and is not yet a public Alpha.** The project is now using its own development build for real engineering work. The pages distinguish existing foundations from intended functionality.
+
+## Our Mission
+
+TesseractUI exists to amplify the strengths of artificial intelligence, compensate for its limitations, and foster ethical collaboration between humans and AI.
+
+We promote accessibility, autonomy, transparency, mutual accountability, and the freedom to explore, create and contribute.
 
 ## Why TesseractUI?
 
@@ -79,7 +85,9 @@ These are future capabilities, not currently available product features.
 
 ## Development status
 
-The runtime, desktop interface, conversation lifecycle and inference integration have working development foundations. VCM is the default for Local conversations, with its stabilization work integrated and further qualification continuing. Conversation Trash, with restore and permanent purge, is integrated in development builds. Tools, Skills, DataTypes, tuning controls, Settings and server configuration require further integration before the first public Alpha. AAA, unified Memory and functional Teams remain future work.
+The runtime, desktop interface, conversation lifecycle and inference integration are being used in real development workflows. Conversation Trash is complete in development builds, including restore, permanent deletion, Empty Trash and automatic purge after 30 days. VCM is the default for Local conversations, with stabilization integrated and further qualification continuing. Managed background Tools, the bounded parallel Workspace pilot and grouped Tool activity are integrated. In a recent investigation, a Local model resumed and completed work after a remote model reached its usage limit; this does not establish universal session migration or successful cross-provider compaction.
+
+Structured spreadsheet support awaits final qualification and integration. An independent SDK and modular Library ecosystem with built-in and dynamic providers are in design. Mobile attachment delivery and larger-file transfer remain unresolved. Tools, Skills, DataTypes, tuning controls, Settings and server configuration require further product qualification before the first public Alpha. AAA, unified Memory and functional Teams remain future work.
 
 No public release date is promised. The first Alpha will be a product people can use without a developer standing by to repair ordinary workflows.
 
@@ -87,7 +95,7 @@ No public release date is promised. The first Alpha will be a product people can
 
 ## Supporting TesseractUI
 
-TesseractUI is intended to be free to use, without an application subscription or paid feature tiers. External AI providers may charge separately for their services.
+TesseractUI is intended to remain free and open source, without an application subscription or paid feature tiers. External AI providers may charge separately for their services.
 
 If the project becomes useful to you and you have a little to spare, voluntary donations can help cover development, access to models and APIs, and hardware compatibility testing. There is no obligation to contribute financially. Sharing the project and providing constructive feedback are welcome too.
 

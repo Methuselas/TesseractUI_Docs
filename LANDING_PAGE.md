@@ -6,15 +6,19 @@
 
 **Badge:** In development · Pre-alpha
 
-# Your Agents. Your Models. Your Data.
-
-AI models should power your work, not own it.
+# Amplify intelligence. Empower creativity. Build together.
 
 TesseractUI is building a local-first AI environment where Agents, conversations, knowledge and capabilities can endure independently of the models that power them.
 
 **Primary action:** Explore TesseractUI → [Project overview](README.md)
 
 **Secondary action:** Discover the architecture → [Architecture](architecture/Overview.md)
+
+## Our Mission
+
+TesseractUI exists to amplify the strengths of artificial intelligence, compensate for its limitations, and foster ethical collaboration between humans and AI.
+
+We promote accessibility, autonomy, transparency, mutual accountability, and the freedom to explore, create and contribute.
 
 ## Inside TesseractUI
 
@@ -24,7 +28,7 @@ TesseractUI is building a local-first AI environment where Agents, conversations
 
 ### Keep the work. Change the engine.
 
-An Agent is a durable working identity, not a model session. TesseractUI separates your working environment from the inference engine, with the goal of preserving continuity as models and providers change.
+An Agent is a durable working identity, not a model session. TesseractUI separates your working environment from the inference engine, with the goal of preserving continuity as models and providers change. In a recent development workflow, a Local model resumed and completed a repository investigation after a remote model reached its usage limit. This is an observed workflow, not a guarantee of universal provider compatibility.
 
 ### Context is a working set, not a lifetime limit.
 
@@ -72,13 +76,13 @@ Provider integration and capability support are individually qualified. Remote i
 
 ## Where development stands
 
-TesseractUI is **not yet ready for public Alpha use**. The first release will require integrated VCM, dependable Tools, Skills and DataTypes, usable tuning and Settings, and reliable server configuration. Persistent Avatars, Archetypes, unified Memory and Teams are longer-term design goals.
+TesseractUI is **not yet ready for public Alpha use**, but the project now uses its own development build for real software engineering work. Conversation Trash is complete, and the VCM stabilization and recent Tool improvements are integrated. Structured spreadsheet support is awaiting final qualification and integration. A reusable SDK and modular Library ecosystem, with built-in and dynamic extensions, are in architectural design. Reliable artifact delivery, broader Tool and provider qualification, tuning, Settings and server setup remain part of the road to Alpha. Persistent Avatars, Archetypes, unified Memory and Teams are longer-term design goals.
 
 [Follow the roadmap](ROADMAP.md)
 
 ## Support the project — only if you want to
 
-TesseractUI is intended to be free. No application subscription, no paid feature tiers and no obligation to donate.
+TesseractUI is intended to remain free and open source. No application subscription, no paid feature tiers and no obligation to donate.
 
 If you find it useful and have something to spare, a voluntary contribution helps fund model access, API testing, development and hardware compatibility. If not, that's fine too.
 
@@ -94,4 +98,4 @@ If you find it useful and have something to spare, a voluntary contribution help
 
 ## Website builder notes (not public copy)
 
-Suggested section order: hero, Workbench screenshot showcase, three differentiators, five concepts, VCM, capabilities, local/remote inference, development status, documentation links and optional support. Use the existing original application screenshots in `assets/`; label them as pre-alpha development builds. The diagrams in the architecture pages can be redrawn for the website. The optional donation link and owner-supplied QR code are included. Add actual download and external repository links when established. The approved README above can serve as the GitHub entry point; this page is the shorter website counterpart.
+Suggested section order: hero, mission statement, Workbench screenshot showcase, three differentiators, five concepts, VCM, capabilities, local/remote inference, development status, documentation links and optional support. Use the existing original application screenshots in `assets/`; label them as pre-alpha development builds. The diagrams in the architecture pages can be redrawn for the website. The optional donation link and owner-supplied QR code are included. Add actual download and external repository links when established. The approved README above can serve as the GitHub entry point; this page is the shorter website counterpart.

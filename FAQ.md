@@ -12,7 +12,7 @@ Chat is one interface to a broader Agent runtime. The distinguishing principle i
 
 ## Is it free?
 
-The application is intended to be free to use, without an application subscription or paid feature tiers. A user may still need to pay a model provider for API access or use their own hardware to run local inference. Donations are entirely optional. No license terms are declared by this documentation; those will be published by the project owner.
+The application is intended to remain free and open source, without an application subscription or paid feature tiers. A user may still need to pay a model provider for API access or use their own hardware to run local inference. Donations are entirely optional. No license terms are declared by this documentation; those will be published by the project owner.
 
 ## Do I need an expensive GPU?
 
@@ -24,7 +24,7 @@ No. VCM manages finite active context and provides mechanisms for locating and q
 
 ## Can I change models without losing my work?
 
-The Agent and durable work are separate from inference by design. Actual switching behavior depends on provider support and the relevant conversation/session constraints. The planned AAA Cast does not promise arbitrary mid-conversation migration of native provider sessions.
+The Agent and durable work are separate from inference by design. In a recent development workflow, a Local model resumed and completed a repository investigation after a remote model reached its usage limit. Actual switching behavior depends on provider support and the relevant conversation/session constraints. The planned AAA Cast does not promise arbitrary mid-conversation migration of native provider sessions.
 
 ## What is the difference between an Agent, Avatar and Archetype?
 
@@ -40,7 +40,7 @@ No. Selecting a remote provider may send that provider the context needed for in
 
 ## Can I permanently delete conversations?
 
-In development builds, yes. Deleted conversations go to Trash, where they can be restored, deleted permanently or removed with Empty Trash; conversations left in Trash are purged automatically after 30 days. Local recovery backups are distinct from active-data purge and may retain historical data.
+Yes. Conversation Trash is complete in development builds. Deleted conversations go to Trash, where they can be restored, deleted permanently or removed with Empty Trash; conversations left in Trash are purged automatically after 30 days. Local recovery backups are distinct from active-data purge and may retain historical data.
 
 ## Can I use Teams or Avatars now?
 
@@ -48,4 +48,4 @@ No. Teams is a development skeleton, and Avatar/Archetype identity and the unifi
 
 ## Can I contribute?
 
-Interest, feedback and sharing the project are welcome. Specific contribution, licensing and distribution instructions will be published when the owner establishes them. Financial support is optional, not a condition of using the application. If you would like to support development, [Buy me a coffee](https://buymeacoffee.com/Methuselas).
+Interest, feedback and sharing the project are welcome. An independent SDK and modular Library ecosystem are in design to make focused contributions easier to develop, test and diagnose. The intended extension architecture requires Host-enforced resource authorization; community distribution and official endorsement are separate. Specific contribution, licensing and distribution instructions will be published when established. Financial support is optional, not a condition of using the application. If you would like to support development, [Buy me a coffee](https://buymeacoffee.com/Methuselas).
