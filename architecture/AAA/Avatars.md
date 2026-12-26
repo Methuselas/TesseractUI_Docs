@@ -1,6 +1,6 @@
 # Avatars: continuity of self
 
-[AAA overview](Overview.md) · [Memory](../Memory.md)
+[AAA overview](Overview.md) · [Memory](../context/Memory.md)
 
 An Avatar is intended to represent personal identity independently of the Agent and inference model.
 
@@ -26,4 +26,4 @@ Blu is the project's reference Persona for the planned Avatar Runtime. Blu is no
 
 The Avatar is not an operational authority. It does not own provider credentials or grant Tools permission. The planned design distinguishes original Persona provenance from individual continuity and growth, while preserving the applicable safety and authorization boundaries.
 
-**Status:** deferred architecture. The precise Memory implementation, continuity mechanisms and associated qualification are not yet approved for production implementation. This is a design direction, not a claim of model consciousness or an available feature.
+**Status:** design. No Avatar feature is available. The new unified [Memory](../context/Memory.md) design, which Avatars depend on, is being drafted. This is a design direction, not a claim of model consciousness.

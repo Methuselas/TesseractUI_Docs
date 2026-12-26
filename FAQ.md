@@ -1,51 +1,77 @@
 # Frequently asked questions
 
-[Project overview](README.md) · [Roadmap](ROADMAP.md)
+[Home](README.md) · [Roadmap](ROADMAP.md)
 
-## Can I download TesseractUI yet?
+## Can I download TesseractUI?
 
-TesseractUI is in development, not public Alpha. This documentation introduces its design and development direction. A public download and setup guide will follow a usable release.
+Not yet. It is in pre-alpha. A download and setup guide will follow when people can use it without help.
 
-## Is this another chat frontend?
+## Is this another chat window for AI?
 
-Chat is one interface to a broader Agent runtime. The distinguishing principle is that persistent work identity, execution, context, model inference and capabilities belong to separate parts of the system. See the [architecture](architecture/Overview.md).
+Chat is one way to use it. Behind the chat, TesseractUI keeps the work: files, history, permissions, Teams and models are separate parts of the application. See the [architecture](architecture/Overview.md).
 
 ## Is it free?
 
-The application is intended to remain free and open source, without an application subscription or paid feature tiers. A user may still need to pay a model provider for API access or use their own hardware to run local inference. Donations are entirely optional. No license terms are declared by this documentation; those will be published by the project owner.
+It is intended to stay free and open source, without a subscription or paid features. You may have to pay a provider for its models. Donations are optional. The licence will be published by the project owner.
 
-## Do I need an expensive GPU?
+## Can I change models in the middle of a chat?
 
-Not necessarily. Remote inference does not require a local GPU to run the model. Local inference requirements depend on weights, context, backend, quantization and other workloads. The project targets useful operation on consumer hardware, but no final minimum specification is announced yet. See [inference and hardware](guides/Inference.md).
+**Yes.** If your Claude session runs out of tokens, swap to Codex, a Local model or another one, and it picks up where the last model left off. TesseractUI keeps the conversation, so the new model can work from it.
 
-## Does VCM give models infinite memory?
+The private session inside a provider does not move, and models differ in ability and context size. A smaller model may need the older part of a long chat in summarised form. [How swapping works](architecture/inference/Model-Runtime.md)
 
-No. VCM manages finite active context and provides mechanisms for locating and qualifying older historical evidence. It does not guarantee that a model will find, understand or correctly use every relevant fact. [Learn more](architecture/Virtual-Context-Management.md).
+## Which models can I use?
 
-## Can I change models without losing my work?
+Claude, Codex and Local models are essentially fully working. OpenCode is almost complete, including support for using only free models. Antigravity is in development. [Current state](architecture/inference/Model-Runtime.md)
 
-The Agent and durable work are separate from inference by design. In a recent development workflow, a Local model resumed and completed a repository investigation after a remote model reached its usage limit. Actual switching behavior depends on provider support and the relevant conversation/session constraints. The planned AAA Cast does not promise arbitrary mid-conversation migration of native provider sessions.
+## Do I have to install a llama server?
 
-## What is the difference between an Agent, Avatar and Archetype?
+No. TesseractUI can install and run llama.cpp for you. If you already run your own llama-swap or llama-server, you can use that instead. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md)
 
-The Agent provides work continuity and authority. The Avatar represents personal identity; the Archetype represents a role and its standards. Avatar and Archetype functionality is planned. [AAA overview](architecture/AAA/Overview.md).
+## Do I need an expensive graphics card?
 
-## What is the difference between Tools, Skills and DataTypes?
+No. TesseractUI is designed for lower-end systems, with an **RTX 2080 and 32 GB of DRAM** as the target. Testing on such a system is still to come. Remote models need no graphics card at all. [Hardware](guides/Inference.md)
 
-Tools request executable operations. Skills provide knowledge and procedure. DataTypes recognize and process supported artifact formats. They cooperate without sharing the same authority or lifecycle.
+## Does VCM give a model infinite memory?
 
-## Does local-first mean nothing leaves my computer?
+No. A model still has a limited window. VCM manages what goes into it and keeps the exact history available. A model can still overlook something. [Virtual Context Management](architecture/context/Virtual-Context-Management.md)
 
-No. Selecting a remote provider may send that provider the context needed for inference. Tools that use external services also involve network access. Local ownership and explicit authorization are design principles, not a blanket promise of offline operation or absolute security.
+## What is the difference between an Agent, an Archetype and an Avatar?
 
-## Can I permanently delete conversations?
+The Agent does the work and holds the permissions. The Archetype is its role, for example Code Reviewer. The Avatar will be a lasting personal identity. Agents and Archetypes work now. Avatars are in design. [AAA](architecture/AAA/Overview.md)
 
-Yes. Conversation Trash is complete in development builds. Deleted conversations go to Trash, where they can be restored, deleted permanently or removed with Empty Trash; conversations left in Trash are purged automatically after 30 days. Local recovery backups are distinct from active-data purge and may retain historical data.
+## What are Tools, Skills and DataTypes?
 
-## Can I use Teams or Avatars now?
+A Tool is something an Agent can do. A Skill is know-how. A DataType understands a file format. [Components](architecture/components/Overview.md)
 
-No. Teams is a development skeleton, and Avatar/Archetype identity and the unified Memory design are not completed features.
+## Can Agents work together?
 
-## Can I contribute?
+Yes, in development builds. A [Team](architecture/Teams.md) has a Lead, a task board, a plan and a Group Chat. Members can use different models. With Local models on one graphics card they take turns, which is slower.
 
-Interest, feedback and sharing the project are welcome. An independent SDK and modular Library ecosystem are in design to make focused contributions easier to develop, test and diagnose. The intended extension architecture requires Host-enforced resource authorization; community distribution and official endorsement are separate. Specific contribution, licensing and distribution instructions will be published when established. Financial support is optional, not a condition of using the application. If you would like to support development, [Buy me a coffee](https://buymeacoffee.com/Methuselas).
+## Can I use it from my phone?
+
+Yes, in development builds. Your phone's browser connects to your own computer over Tailscale. You can continue chats, answer approvals and exchange files. There is no separate phone app. [Phone access](guides/Phone-Access.md)
+
+## Does an Agent do things without asking me?
+
+That is your choice. Each chat can be Read only, Ask for Approval or Full access. With Full access, commands run under your own Windows account, without a sandbox. [Security](architecture/Security.md)
+
+## Does local-first mean that nothing leaves my computer?
+
+No. A remote model has to receive the text it works on, and some Tools use the internet. With a Local model, the thinking happens on your own computer.
+
+## Can I delete a conversation for good?
+
+Yes. Deleted chats go to Trash, where you can restore them, delete them permanently or empty everything. After 30 days they are removed. Local recovery backups are separate and may still contain older data.
+
+## Can I build my own components?
+
+Not yet. The [SDK](sdk/Overview.md) is in development and has not been published. The plan is that every Device, Library, Tool and DataType becomes one WebAssembly file that you can drop in and replace.
+
+## What is the DLPFC?
+
+A design for a runtime that remembers what an Agent is doing, why, and what is left. It has not been built. [The idea](architecture/context/DLPFC.md)
+
+## Can I help?
+
+Interest, feedback and sharing the project are welcome. Rules for contributing will be published with the SDK. If you would like to support development, you can [buy me a coffee](https://buymeacoffee.com/Methuselas).

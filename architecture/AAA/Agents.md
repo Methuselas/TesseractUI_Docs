@@ -4,31 +4,35 @@
 
 > The Agent is the application. The model is the engine of thought.
 
-An Agent is a durable application/work identity above the scheduler. It owns working configuration and associated lifecycle state, including its environment, capability and permission references, mailbox metadata and wake policy. Its default Engine profile is an inference binding, not its identity.
+An Agent is a lasting working identity. It has a name, instructions, a Model, an access level, and choices about Tools, web access and Skills. Its Model is a setting. It is not what the Agent *is*.
 
-An Agent can continue to exist while no model is resident, while work waits on an event, or while a provider is unavailable. Tasks and worker sessions can be replaced without making them the durable owner of work.
+An Agent goes on existing while no model is loaded, while work waits, and while a provider is unavailable.
 
-This architecture avoids creating a new persistent Agent for every narrow task. Much specialization can instead belong to Models and Skills; a future Archetype can describe a reusable role.
+## What belongs to an Agent
 
-## Operational authority
+| Setting | Effect |
+| --- | --- |
+| Instructions | The Agent's own standing rules |
+| Model | The [Local or provider Model](../inference/Model-Runtime.md) it thinks with |
+| Default [Archetype](Archetypes.md) | The role it takes unless a chat chooses another |
+| [Tool access](../Security.md) | Read only, Ask for Approval or Full access |
+| Use [Skills](../components/Skills.md) | Whether it may look for installed know-how |
+| Compaction point | For Local Models, how full the context gets before older material is condensed |
 
-A user grants capabilities through authoritative configuration. The Host enforces the resulting scope and permissions at the appropriate operation boundary. Agent instructions and the model's generated arguments are not substitutes for these checks.
+Some of these can be changed for a single chat, for example the access level and the Archetype.
 
-## Example
+## Fewer Agents, better used
 
-A Development Workspace Agent might have a configured project environment, a default local model and appropriate permissions. A separate Agent might provide a different working environment. Neither needs an Avatar to be productive. Future Cast selection would let users add personal identity and role guidance independently of the working environment.
+You do not need a new Agent for each kind of task. A role is an Archetype, know-how is a Skill, and an Agent is a working environment. One development Agent can be an engineer in the morning and a reviewer in the afternoon.
 
-**Status:** durable Agent and conversation lifecycle foundations exist. AAA casting and broader Agent orchestration remain incomplete. Changing providers must respect actual session and capability contracts.
+## Permissions stay outside the text
+
+Writing "you may do anything" in the instructions changes nothing. The Host reads the Agent's access setting, checks each operation when it happens, and takes no notice of what the text claims.
+
+**Status:** implemented.
 
 ## Current development build
 
-Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
+[![Agents settings list showing configured Agents and their Model bindings](../../assets/screens/agents.webp)](../../assets/screens/agents.webp)
 
-**Agent management** — Reusable Agents are listed independently of their selected models.
-
-[![Agents settings list showing configured Agents and their model bindings](../../assets/TesseractUI_Agents_Page.png)](../../assets/TesseractUI_Agents_Page.png)
-
-**Agent configuration** — Saved instructions, model binding and Tool access belong to the Agent configuration.
-
-[![Edit Agent screen with instructions, model selection and Tool access](../../assets/TesseractUI_Agent_Settings.png)](../../assets/TesseractUI_Agent_Settings.png)
-
+[![Edit Agent screen with instructions, Model selection and Tool access](../../assets/TesseractUI_Agent_Settings.png)](../../assets/TesseractUI_Agent_Settings.png)

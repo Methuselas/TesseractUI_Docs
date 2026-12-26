@@ -1,6 +1,6 @@
 # Exec: the executive beneath the Agent
 
-[Architecture](Overview.md)
+[Architecture](Overview.md) · [Components](components/Overview.md)
 
 Exec is TesseractUI's domain-neutral execution substrate. Its purpose is to make scheduling, waiting, communication and resource ownership real mechanisms outside inference.
 
@@ -22,15 +22,19 @@ Exec provides task identities, READY/RUN/WAIT mechanics, clocks, signals, typed 
 
 Exec does not interpret the meaning of a user's message, a Skill, an Avatar, a provider's native session or a Team work item. Those responsibilities belong to the relevant domain runtimes and Host. Exec receives generic execution demands and applies its own mechanical rules.
 
-This distinction prevents each new capability from creating a second scheduler. A future Team Lead may decide how to decompose a project, but the underlying mechanics of scheduling and messaging remain shared.
+This distinction prevents each new capability from creating a second scheduler. A [Team](Teams.md) Lead may decide how to divide a project, but the underlying mechanics of scheduling and messaging remain shared.
 
-**Status:** implemented foundation. Product workflows using the substrate are at different stages of integration; the presence of an execution mechanism does not establish that every proposed feature is operational.
+## What this gives you
+
+- **Waiting costs nothing.** An Agent waiting for a build or for your approval is not generating tokens to pass the time.
+- **Stop means stop.** Cancellation follows the work down to the running operation.
+- **Two models can share one GPU.** Memory is claimed before it is used, so work queues for it and does not collide.
+- **Late answers stay late.** The result of a cancelled task cannot overwrite the current one.
+
+Exec also keeps the catalogue through which [Libraries](components/Libraries.md) are opened, and the Assigns that give locations stable names.
+
+**Status:** implemented. Chats, background commands, Local models and [Teams](Teams.md) all run on it.
 
 ## Current development build
 
-Actual pre-alpha interface screenshots. Select an image for the original resolution. These illustrate the interface, not complete feature qualification.
-
-**Runtime logs** — Filterable runtime events and connection diagnostics for troubleshooting.
-
-[![Logs screen with event severity, subsystem, provider and diagnostic details](../assets/TesseractUI_Logs.png)](../assets/TesseractUI_Logs.png)
-
+[![Logs screen with event severity, subsystem and diagnostic details](../assets/screens/logs.webp)](../assets/screens/logs.webp)

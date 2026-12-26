@@ -1,35 +1,36 @@
 # AAA: Agent, Avatar and Archetype
 
-[Architecture](../Overview.md) · [Home](../../README.md)
+[Home](../../README.md) · [Architecture](../Overview.md)
 
-AAA is TesseractUI's planned architecture for separating operational identity, personal identity and professional responsibility. The model supplies intelligence; it does not own these identities.
+AAA separates three things that AI applications usually mix together: **the work**, **the self** and **the role**. The model supplies the intelligence, but it owns none of them.
 
-| Component | Question it answers |
-| --- | --- |
-| [Agent](Agents.md) | What working environment and authority are being used? |
-| [Avatar](Avatars.md) | Who is the AI intended to be? |
-| [Archetype](Archetypes.md) | What role and standards guide the work? |
-| Engine / Model | What inference capabilities are available? |
-| Skill | What reusable competence is relevant? |
-
-## The conversation Cast
-
-The proposed Cast identifies the components selected for a conversation. The Agent is required; Avatar and Archetype are optional. The Engine profile and model selection establish the inference binding. Skills may be discovered and selected when relevant; they are not additional identities in the Cast.
+| Component | Question it answers | State |
+| --- | --- | --- |
+| [Agent](Agents.md) | What working environment and permissions are in use? | Implemented |
+| [Archetype](Archetypes.md) | What job is being done, and to what standard? | Implemented as guidance; Archetype Memory is design |
+| [Avatar](Avatars.md) | Who is the AI? | Design |
+| Model | What intelligence is available? | [Implemented](../inference/Model-Runtime.md) |
+| Skill | What know-how applies? | [First version implemented](../components/Skills.md) |
 
 ```mermaid
 flowchart TD
-    C[Conversation Cast] --> A[Agent: work and authority]
-    C --> V[Optional Avatar: personal continuity]
-    C --> R[Optional Archetype: role and standards]
-    C --> M[Engine profile / model: inference]
+    C[Conversation] --> A[Agent<br/>work and authority]
+    C --> R[Archetype, optional<br/>role and standards]
+    C -.-> V[Avatar, planned<br/>personal continuity]
+    C --> M[Model<br/>intelligence]
+    S[Skills] -.->|when relevant| C
 ```
 
-An illustrative software-development Cast might combine a Development Workspace Agent, a familiar Avatar, the Development Lead Archetype and a capable reasoning model. A different conversation could use the same working environment with an Engineer Archetype and a local coding model. The identities remain conceptually distinct even when their use overlaps.
+## What you can do today
 
-The Agent and Host retain operational authority. Neither personal identity nor professional responsibility conveys a grant. Provider credentials belong to the Engine profile, not to an Avatar or Archetype. Provider-native permission settings cannot be assumed to translate across Engines.
+Take one development Agent with its folder, instructions and access level. Give it the *Software Engineering* Archetype in one chat and *Code Reviewer* in another. In a [Team](../Teams.md), give two members the same Agent and different Archetypes. Change the Agent's Model, and its folder, instructions, history and role stay as they are.
 
-The design distinguishes continuity across conversations and Engines from migration of an existing native provider session. It does not promise unrestricted in-flight model switching. Some Avatar sharing, concurrency and Memory questions remain for future design resolution.
+## The rule that holds it together
 
-[More about conversation casting](Conversation-Cast.md)
+Only the Agent's settings and the Host decide what may happen. An Archetype called "Development Lead" has no more access than one called "Tutor". An Avatar will have none either. Provider credentials belong to the Model's profile, never to a personality or a role.
 
-**Status:** AAA is target architecture. Existing Agents and inference profiles provide foundations; complete conversation casting, Avatars, Archetypes and their Memory integration are not implemented product features.
+## Still ahead
+
+Avatars, Archetype Memory and the full [conversation Cast](Conversation-Cast.md), in which you choose all of these when you start a chat, remain design work. They depend on the [Memory](../context/Memory.md) design.
+
+**Status:** Agents and Archetype guidance are implemented in development builds. Avatars, identity Memory and the full Cast are not.

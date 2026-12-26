@@ -1,0 +1,52 @@
+# DataTypes: a common language for files
+
+[Architecture](../Overview.md) · [Components](Overview.md) · [Amiga inspiration](../Amiga-Inspiration.md)
+
+On the Amiga, installing one DataType taught every program to open a new kind of picture. TesseractUI uses the same idea. One shared service understands file formats, and chat attachments, Tools and the file viewer all use it.
+
+```mermaid
+flowchart LR
+    S[File] --> D[Detect from content]
+    D --> O[DataType object]
+    O --> A[Attributes<br/>size, pages, sheets]
+    O --> M[Methods<br/>read, render, convert]
+    A --> C[Chat, Tools, viewer]
+    M --> C
+```
+
+Detection looks at the content, not only the file name. If the evidence is ambiguous or an operation is unsupported, the answer says so.
+
+## What it can read today
+
+| Kind | Formats | What you get |
+| --- | --- | --- |
+| Text and source | UTF-8, UTF-16 with a marker, structured data, source code | Exact text and structure |
+| Images | PNG, JPEG, GIF, BMP, TIFF, WebP | Facts, thumbnails, conversion to PNG or JPEG |
+| PDF | Up to 1 GiB or 4,096 pages for review | Text, rendered pages, or a region you select; four pages at a time |
+| Documents | Word, PowerPoint, OpenDocument, RTF | Text |
+| Spreadsheets | XLSX, XLS, ODS | Sheets, ranges and cell values, and row searches |
+| Archives | ZIP, TAR, GZIP, 7z, RAR | Listing and metadata |
+| Audio | WAV, MP3, FLAC | Metadata |
+| Changes | Git patches and diffs | Structured changes |
+
+Older DOC and PPT files are identified but not read. A chat attachment can be up to 25 MiB. Larger PDFs are reviewed where they are, without being attached.
+
+### Spreadsheets
+
+An Agent can open a workbook as a workbook. `read_sheet` returns a chosen sheet and range, and `find_rows` returns the rows that match a condition. The Agent can ask for what it needs instead of filling its context with a whole file.
+
+[![An Agent answering a question from an Excel workbook](../../assets/screens/spreadsheet.webp)](../../assets/screens/spreadsheet.webp)
+
+### PDFs
+
+A long PDF is read in stages, up to four pages per turn. You can also mark a region of a page, which is useful for a chart, a table or a signature block.
+
+## What a DataType does not do
+
+It does not grant access. The Host decides whether a file may be opened; the DataType explains what is inside. It does not change the original either: conversions are new files, and the original bytes stay as they were. Whether a *model* can see an image is a separate question that depends on the model.
+
+## Next
+
+Creating and editing Office documents, reading scanned text (OCR), fuller audio support and installable DataTypes are future work. A `.datatype` package is one of the five component kinds in the [SDK](../../sdk/Overview.md).
+
+**Status:** implemented for the formats above. Structured spreadsheet reading has been accepted and integrated.

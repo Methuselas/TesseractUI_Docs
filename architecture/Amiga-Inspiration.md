@@ -23,4 +23,8 @@ The same principle applies to permission checks, persistent records, resource re
 
 TesseractUI's Commodities are a modern adaptation, not a reproduction of Amiga broker/control-port machinery. DataTypes likewise adopt the conceptual object lifecycle rather than the original binary interface. The project favors clear ownership boundaries over literal historical fidelity.
 
-[Exec](Exec.md) · [DataTypes](DataTypes.md) · [Tools](Tools.md)
+## Drop it in and restart
+
+Many people remember installing something on an Amiga by dragging a file into `LIBS:` or `DEVS:`. The [SDK](../sdk/Overview.md) aims for the same experience. One component is one file, it goes in the right place, and it is there after a restart. What is new is that the file is checked, runs in a sandbox and can do nothing that you have not allowed.
+
+[Exec](Exec.md) · [Commodities](components/Commodities.md) · [Libraries](components/Libraries.md) · [Devices](components/Devices.md) · [DataTypes](components/DataTypes.md)

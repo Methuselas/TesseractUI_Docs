@@ -1,50 +1,98 @@
-# Development roadmap
+# Roadmap
 
-[Project overview](README.md) · [Architecture](architecture/Overview.md)
+[Home](README.md) · [Architecture](architecture/Overview.md) · [FAQ](FAQ.md)
 
-**Current stage: development, before public Alpha.** This roadmap describes priorities and release criteria, not a dated release schedule or a promise of particular features on a particular day.
+**Stage: pre-alpha. Last updated 26 December 2026.**
 
-## Current work
+This page shows what works, what is being built and what comes later. It contains no dates and is not a promise. "Working" means working in development builds, which are not public yet.
 
-Virtual Context Management is the default for Local conversations, and a stabilization pass covering failure reporting, memory accounting and summary cost was integrated in December 2026. Qualification continues for bounded historical retrieval and structural scalability, and summary cost on local reasoning models remains a known limitation.
+## At a glance
 
-## Completed development milestones
+| Area | State |
+| --- | --- |
+| Claude, Codex and Local models | Essentially fully working |
+| Model swapping within a chat | Working |
+| Internal Llama Server, Get models, resource limits | Working |
+| VCM and the Context HUD | Working. Tuning continues |
+| Tools, approvals and refusals | Working |
+| Archetypes | Working, eleven roles |
+| Skills, and Skills in force | Working |
+| Structured spreadsheets | Working |
+| Trash | Working |
+| Teams | Working, final acceptance pending |
+| Phone access | Working in the browser. Wider testing in progress |
+| OpenCode | Almost complete |
+| Antigravity | In development |
+| Strata and Flyx servers | In development |
+| SDK | In development. First two steps done |
+| Interface | Redesign in progress |
+| Memory, Avatars, DLPFC, Computer Control | In design |
 
-Conversation Trash is complete: deleted conversations go to a recycle bin with restore, permanent deletion, Empty Trash and automatic purge after 30 days. Local recovery backups remain distinct from active-data purge.
+## Recently finished
 
-The VCM stabilization milestone and recent Tool improvements are integrated. These are completed development checkpoints, not a declaration of public Alpha readiness.
+- **Changing models in a chat.** A new model, also from another provider, picks up where the last one left off. [How it works](architecture/inference/Model-Runtime.md)
+- **Local models without the setup.** TesseractUI installs, checks and runs llama.cpp, finds models on Hugging Face and suggests a version for your graphics card. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md)
+- **Resource limits.** You decide how much memory TesseractUI may use. The processed state of a conversation can also be parked on disk. This is not always faster.
+- **One contract for every Tool.** Results, refusals and approvals mean the same thing with every model that can use Tesseract Tools. Approvals were also checked on a physical Android phone. [Tools](architecture/components/Tools.md)
+- **Archetypes.** Eleven roles for Agents, chats and Team members. [Archetypes](architecture/AAA/Archetypes.md)
+- **Teams.** A Lead, a task board, a plan with decisions, a Burndown List, Group Chat and an activity record. [Teams](architecture/Teams.md)
+- **Spreadsheets.** Agents read real rows, sheets and formulas. [DataTypes](architecture/components/DataTypes.md)
+- **Trash.** Restore, delete permanently or empty. Chats are removed after 30 days.
 
-## Current development capabilities
+## Being worked on
 
-Local models can run workspace commands with managed background jobs that continue across turns. Development source also includes an opt-in pilot for two independent Workspace reads or globs on a supported Local model. Development builds can be reached from a phone browser.
+- **OpenCode:** a last live check. Support for using only free models is built.
+- **Antigravity:** it runs, but does not receive Tesseract Tools or Skills yet.
+- **Strata and Flyx:** support for two more local model servers.
+- **Teams:** final acceptance. Group Chat works, but is slow with Local models because members answer one at a time, and it has not been fully tested yet.
+- **Phone access:** wider testing of files, approvals and reconnecting.
+- **The interface:** the screenshots you see are not the final design.
+- **The SDK and packaged Devices:** see below.
 
-Conversation view now groups consecutive tool calls and provider-exposed thinking. The project is using TesseractUI for real repository investigations, including a successful continuation from a remote model to a Local model after the remote provider exhausted its allowance. This is evidence of practical continuity, not universal provider migration support.
+## Next
 
-## Next development priorities
+- **Testing on the hardware we design for:** an RTX 2080 with 32 GB of DRAM, and choosing models for a graphics card with 8 GB.
+- **Outside MCP servers:** connecting tools from other projects needs a design first.
+- **More file formats** through DataTypes.
 
-Structured spreadsheet reading (DT-01) awaits final qualification, acceptance and integration. The SDK is in architectural design: independent SDK and first-party Library repositories, modular DataType families, built-in and dynamic providers, and Host-mediated authority. The intent is to make contributions independently developable, testable and diagnosable. Dynamic extension hosting and community installation are not implemented features.
+## Everything becomes a component
 
-Mobile attachment delivery remains a functional defect. Larger-file transfer is a scalability improvement requiring design work. Overall usability and further qualification remain ongoing.
+This is the long-term shape of TesseractUI. Devices, Libraries, Tools, DataTypes and Commodities will each become a single file. To replace one, you drag in the new file and reload the app. WebAssembly makes this possible, because a component is portable, sandboxed and can only use what the Host gives it.
+
+| Step | State |
+| --- | --- |
+| Shared SDK contracts | Done |
+| The application uses those contracts | Done |
+| Devices as packages | In progress |
+| Libraries, Tools, DataTypes and Commodities as packages | Planned |
+| Moving the built-in parts into their own files | Planned |
+| Publishing the SDK | Planned |
+
+[About the SDK](sdk/Overview.md) · [Component packages](sdk/Component-Packages.md)
+
+## In design
+
+These exist as documents, not as features.
+
+- **[DLPFC](architecture/context/DLPFC.md):** an always-on record of what an Agent is doing, why, and what is left.
+- **[Memory](architecture/context/Memory.md):** lasting knowledge that belongs to a Skill, an Archetype or an Avatar.
+- **[Avatars](architecture/AAA/Avatars.md):** a personal identity that stays the same when the model changes.
+- **Computer Control:** letting an Agent use other applications, with your permission.
+- **Faster Local models:** experiments with llama.cpp for running larger models on smaller graphics cards. This is research and is not part of the app.
 
 ## Before the first public Alpha
 
-| Area | Required outcome |
+The Alpha will be a product that people can use without a developer standing by.
+
+| Area | What has to be true |
 | --- | --- |
-| VCM | Integrated, reliable context management and authorized historical retrieval |
-| Tools | Solid, usable tool execution and permission handling |
-| Skills | Reliable discovery, selection and use of reusable competence |
-| DataTypes | Reliable artifact recognition, processing and delivery to supported models |
-| Model tuning | Usable controls reflecting each model and backend's real capabilities |
-| Settings | Coherent organization, sensible defaults and reliable persistence |
-| Inference server configuration | Reliable external server configuration at minimum; managed llama-server is the preferred default experience |
-| Integrated usability | Ordinary setup and usage work without developer intervention |
+| Models | Setting up, tuning and swapping works without help |
+| Context | Long conversations stay reliable, and old work can be found |
+| Tools and approvals | Predictable with every supported provider |
+| Skills and DataTypes | Found, used and explained correctly |
+| Hardware | Tested on the systems we design for |
+| Interface | The redesign is finished and ordinary tasks are easy |
 
-Trash is complete and VCM stabilization is integrated; their behavior remains subject to integrated product regression checks. Tools, Skills, DataTypes and the remaining usability work follow the established priorities. Integration in a development build is not the same as meeting the Alpha outcome above. The Alpha is an acceptance boundary, not a label for an internal checkpoint.
+## How this page changes
 
-## Longer-term direction
-
-AAA conversation casting, persistent Avatar identities, Archetypes, unified Memory and functional Teams are important design goals. They are not announced as first-Alpha features. Broader provider integration, a fuller remote/mobile experience beyond browser access, deeper artifact support and hardware-specific optimization will be evaluated as the foundation matures.
-
-## How progress is communicated
-
-Development is tracked in the engineering repository. This public roadmap changes when product priorities or readiness materially change, rather than with every implementation checkpoint. The public changelog will describe actual public releases when they occur.
+It is updated when priorities or readiness change, not with every commit. A public changelog will start with the first public release.

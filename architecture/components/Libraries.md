@@ -1,0 +1,42 @@
+# Libraries: capabilities you build once
+
+[Architecture](../Overview.md) · [Components](Overview.md)
+
+A Library is versioned, reusable code for one coherent area. The Workspace Library reads and edits files. The Git Library reads repositories. A feature that needs one of those abilities opens the Library instead of writing it again.
+
+Libraries are opened by name and version through one catalogue in [Exec](../Exec.md). A Library can offer functions to Agents as [Tools](Tools.md), offer functions only to other parts of the application, or both.
+
+## Built-in Libraries
+
+| Library | What it does | Offered to Agents |
+| --- | --- | --- |
+| Workspace | Reads, searches, writes and edits files, and runs commands, inside the folders a chat is allowed to use | Yes |
+| Git | Inspects a repository, its history and its differences, read-only, without needing a Git installation | Yes |
+| Web | Fetches a page or searches, within set destinations and size limits | Yes |
+| DataTypes | Inspects, converts and views files, and reads spreadsheets, through the shared [DataTypes](DataTypes.md) service | Yes |
+| File Transfer | Hands one verified file from the workspace to you in the chat | Yes |
+| Skill | Indexes, finds and opens [Skills](Skills.md) | Yes |
+| Teams | Lets a member post, claim work and report to its [Team](../Teams.md) | In a Team |
+| Objective | Holds an assignment, its tasks and its review gates | In a Local chat with an [Objective](../context/Objectives.md) |
+| Metaskill | Stores the foundation cards that several Skill packages share, once | No |
+| Archive | Reads ZIP, TAR, GZIP, 7z and RAR; creates ZIP, TAR and 7z; extracts safely | Not yet |
+| VCM | Builds summaries and lookups from exact history | Through recall |
+| Local Inference | The wire format, streaming and transport that local model servers have in common | No |
+
+## Every function says what it means
+
+Each Library function carries a complete definition: its inputs, its limits, what kind of action it is and what its results mean. The catalogue refuses a function whose definition is incomplete.
+
+That has practical benefits:
+
+- **Permissions are based on facts.** The Host knows that a function reads, writes or runs something because the Library declared it.
+- **Outcomes are honest.** "No matches", "refused", "stopped half-way" and "failed" are different results, not variations on an error string.
+- **Models see one definition.** The same text goes to a Local model and to Claude Code, Codex or OpenCode.
+
+A Library reports what happened. It cannot grant itself access: the folder, conversation and identity come from the Host with each call and are never something a Model can type in.
+
+## Built-in and packaged
+
+Today's Libraries are compiled into the application. In time, each will become a single `.library` file that you can replace by dragging in a new one and reloading. The [SDK](../../sdk/Overview.md) defines that format.
+
+**Status:** the catalogue and the Libraries above are implemented and in daily use in development builds. Loading a third-party Library is not available yet.

@@ -2,20 +2,21 @@
 
 [AAA overview](Overview.md)
 
-The proposed conversation Cast assembles independent identity and inference components for a conversation.
+The Cast is the set of choices that make up a conversation: who does the work, in what role, as whom, and with which intelligence.
 
-| Selection | Purpose |
-| --- | --- |
-| Agent | Working identity, environment and authority |
-| Avatar (optional) | Personal identity |
-| Archetype (optional) | Role guidance and standards |
-| Engine profile | Backend binding, credentials and provider-specific configuration |
-| Model | Inference selection where supported |
+| Selection | Purpose | Today |
+| --- | --- | --- |
+| Agent | Working identity, environment and permissions | Available |
+| Archetype (optional) | Role and standards | Available, per Agent or per chat |
+| Avatar (optional) | Personal identity | Design |
+| Model | Local or provider inference | Available through the Agent |
 
-In the design input, the Cast is established when the conversation is created. Native provider sessions remain associated with their Engine; arbitrary in-flight Engine migration is not part of the initial design. Continuity across conversations is a matter of durable authorized history, guidance and future scoped Memory.
+"None" is always a sensible answer for the Avatar and the Archetype. Nobody should have to invent a personality to get practical work done.
 
-A conceptual creation screen could offer the Agent, optional Avatar and Archetype, and discovered Engine/model choices. Backend-specific capabilities and permission vocabularies must remain distinct. Presentation requests these selections; the Host validates the resulting binding.
+## Changing the Cast
 
-None is a meaningful selection for Avatar and Archetype. A user should not have to configure an artificial personality to use an Agent for practical work.
+Your conversation history belongs to TesseractUI, so it stays when you change something. A provider's own session does not move from one provider to another. When a change needs a fresh provider session, TesseractUI starts one and keeps the exact history.
 
-**Status:** target design, not a current setup guide. Final casting and Memory implementation remain to be qualified.
+The complete Cast, chosen and shown in one place, remains the target. Its final shape depends on Avatars and [Memory](../context/Memory.md).
+
+**Status:** partly available through the Agent and Archetype choices. The complete Cast is design.
