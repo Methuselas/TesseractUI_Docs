@@ -49,4 +49,4 @@ It does not grant access. The Host decides whether a file may be opened; the Dat
 
 Creating and editing Office documents, reading scanned text (OCR), fuller audio support and installable DataTypes are future work. A `.datatype` package is one of the five component kinds in the [SDK](../../sdk/Overview.md).
 
-**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document blocks, structured PPTX/ODP presentation slide blocks, and native legacy DOC/PPT reading are implemented. Shared DataType operation values, including structured document and presentation block values and spreadsheet address/edit values, are defined in the SDK contract.
+**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document blocks, structured PPTX/ODP presentation slide blocks, and native legacy DOC/PPT reading are implemented. Shared DataType operation values, including structured document and presentation block values, spreadsheet address/edit values, and raster create/transform values, are defined in the SDK contract.
