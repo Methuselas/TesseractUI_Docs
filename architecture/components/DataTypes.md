@@ -23,7 +23,7 @@ Detection looks at the content, not only the file name. If the evidence is ambig
 | Text and source | UTF-8, UTF-16 with a marker, structured data, source code | Exact text and structure |
 | Images | PNG, JPEG, GIF, BMP, TIFF, WebP | Facts, thumbnails, conversion to PNG or JPEG |
 | PDF | Up to 1 GiB or 4,096 pages for review | Text, rendered pages, or a region you select; four pages at a time |
-| Documents | Word (DOCX and legacy DOC), PowerPoint, OpenDocument, RTF | Text; structured paragraph and table blocks for DOCX and ODT; structured paragraph blocks for legacy DOC |
+| Documents | Word (DOCX and legacy DOC), PowerPoint, OpenDocument, RTF | Text; structured paragraph and table blocks for DOCX and ODT, slide blocks for PPTX and ODP, and paragraph blocks for legacy DOC |
 | Spreadsheets | XLSX, XLS, ODS | Sheets, ranges and cell values, and row searches |
 | Archives | ZIP, TAR, GZIP, 7z, RAR | Listing and metadata |
 | Audio | WAV, MP3, FLAC | Metadata |
@@ -49,4 +49,4 @@ It does not grant access. The Host decides whether a file may be opened; the Dat
 
 Creating and editing Office documents, reading scanned text (OCR), fuller audio support and installable DataTypes are future work. A `.datatype` package is one of the five component kinds in the [SDK](../../sdk/Overview.md).
 
-**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document-block reading and native legacy DOC reading are implemented. Shared DataType operation values, including the structured-document blocks, are defined in the SDK contract.
+**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document blocks, structured PPTX/ODP presentation slide blocks and native legacy DOC reading are implemented. Shared DataType operation values, including structured document and presentation block values, are defined in the SDK contract.
