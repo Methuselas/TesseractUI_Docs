@@ -2,7 +2,7 @@
 
 [SDK overview](Overview.md) · [Components](../architecture/components/Overview.md)
 
-> **In development.** This page explains revision 1 of the format for readers. The complete specification will be published with the SDK.
+> **In development.** This page explains revision 1 of the format for readers, and the revision-2 changes at the end. The complete specification will be published with the SDK.
 
 A component is distributed as exactly one file. Inside, it is an ordinary ZIP archive with a manifest called `component.json` and, if the component has code, one WebAssembly component.
 
@@ -36,6 +36,8 @@ A component is distributed as exactly one file. Inside, it is an ordinary ZIP ar
 | Member | Meaning |
 | --- | --- |
 | `family` | Library, DataType, Tool, Device or Commodity. It must match the file extension and the folder |
+| --- | --- |
+| `family` | Library, DataType, Tool, Device or Commodity. It must match the file extension and the folder |
 | `provides`, `requires` | Capabilities offered and needed, with versions |
 | `entries` | Every other file in the package, with its exact size and SHA-256 |
 | `limits` | What the component asks for. The Host may lower it |
@@ -54,6 +56,13 @@ The schema is closed. An unknown, missing or duplicated member rejects the packa
 | Files inside | 256 |
 | Everything unpacked | 64 MiB |
 
+The same bounds hold for revision 2.
+| --- | --- |
+| Package file | 32 MiB |
+| Manifest | 64 KiB |
+| Files inside | 256 |
+| Everything unpacked | 64 MiB |
+
 ## What each family has to provide
 
 - **Library:** its functions, each with an input, an output, an action class and the permissions it needs.
@@ -61,6 +70,19 @@ The schema is closed. An unknown, missing or duplicated member rejects the packa
 - **Tool:** a closed input schema and the Library function it calls. A Tool contains no code of its own.
 - **Device:** the outside system it speaks to and the operations it supports.
 - **Commodity:** a named area and the capabilities it brings together. It contains no code either.
+
+- **Commodity:** a named area and the capabilities it brings together. It contains no code either.
+
+## What revision 2 changes
+
+Revision 2 (`format_revision: 2`, family interface 0.2.0) keeps revision 1 valid and adds four rules:
+
+- **Library functions carry their complete definition.** Every function states its full definition — results, examples, limits — so the Host enforces exactly what is advertised.
+- **Tools can reference Libraries.** A Tool may name the Library function it calls as an optional reference.
+- **DataTypes split format from handler.** `format_id` names the shared format and `handler_id` names this package's handler. Several packages may claim to recognize the same format; only the handler identity is exclusive, and a clash is reported. Recognition evidence (`recognition`) replaces bare signature lists.
+- **Operations are typed records.** A standard operation is a known name; a specialized one declares its own namespaced schema, which the Host validates. A specialized operation never becomes an Agent-facing Tool by existing.
+
+Deferred invocation stays refused in every revision.
 
 ## From file to use
 
@@ -72,4 +94,4 @@ The schema is closed. An unknown, missing or duplicated member rejects the packa
 
 Changing one byte makes it a different package, which is checked again.
 
-**Status:** format revision 1 is accepted. Today only Devices can be loaded and run.
+**Status:** format revisions 1 and 2 are accepted and TesseractUI reads both for all five families. Today only Devices can be loaded and run.

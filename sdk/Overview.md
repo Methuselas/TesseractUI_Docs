@@ -38,6 +38,12 @@ Names such as `LIBS:` are *Assigns*, logical names for folders. [Skills](../arch
 
 | Part | Version | Purpose |
 | --- | --- | --- |
+| `tesseract-sdk-contract` | 0.6.0 | The shared types: function definitions, result meanings, versions and packages, for package format revisions 1 and 2. It has no dependencies |
+| `tesseract-sdk-device` | 0.3.0 | Rust bindings for writing a Device |
+| `tesseract-device-pack` | 0.3.3 | Turns a compiled Device into one `.device` file |
+| `tesseract:device@0.1.0` | 0.1.0 | The Device interface, written in WIT |
+| Fixtures | | An echo Device, a deliberately hostile Device and an independent consumer, for testing |
+| --- | --- | --- |
 | `tesseract-sdk-contract` | 0.5.0 | The shared types: function definitions, result meanings, versions and packages. It has no dependencies |
 | `tesseract-sdk-device` | 0.3.0 | Rust bindings for writing a Device |
 | `tesseract-device-pack` | 0.3.2 | Turns a compiled Device into one `.device` file |
@@ -82,6 +88,18 @@ Two rules from the contract show its character:
 | --- | --- | --- |
 | SDK-01 | Public contract, separate from the application | Accepted |
 | SDK-02 | Single-file package format | Accepted |
+| SDK-03 | Loading and running components safely | Devices work. The application reads package revisions 1 and 2 for all five families; Library and DataType guest interfaces are next. Not yet accepted |
+| SDK-04 | Managing components: enabling, dependencies, conflicts | Not started |
+| SDK-05 | Reference components, including an audio DataType | Not started |
+| SDK-06 | Contributor kit | Not started |
+| SDK-07 | A Local Agent contributing a component on its own | Not started |
+| SDK-08 | Separating the built-in parts into individual components | Not started |
+| SDK-09 | Complete integrated qualification | Not started |
+| SDK-10 | Long-running managed components | Not started |
+| SDK-11 | Distribution and public release | Not started |
+| --- | --- | --- |
+| SDK-01 | Public contract, separate from the application | Accepted |
+| SDK-02 | Single-file package format | Accepted |
 | SDK-03 | Loading and running components safely | Devices work; not yet accepted |
 | SDK-04 | Managing components: enabling, dependencies, conflicts | Not started |
 | SDK-05 | Reference components, including an audio DataType | Not started |
@@ -98,4 +116,4 @@ SDK-07 is a favourite of ours. A Local model on an ordinary computer should be a
 
 The contracts are licensed under MIT or Apache-2.0, at your choice, so that a component can carry the licence its author prefers. The specifications are CC BY 4.0.
 
-**Status:** version 0.5.0, unreleased. Contracts may still change before publication.
+**Status:** version 0.6.0, unreleased. Contracts may still change before publication.
