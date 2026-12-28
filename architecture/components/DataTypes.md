@@ -23,13 +23,13 @@ Detection looks at the content, not only the file name. If the evidence is ambig
 | Text and source | UTF-8, UTF-16 with a marker, structured data, source code | Exact text and structure |
 | Images | PNG, JPEG, GIF, BMP, TIFF, WebP | Facts, thumbnails, conversion to PNG or JPEG |
 | PDF | Up to 1 GiB or 4,096 pages for review | Text, rendered pages, or a region you select; four pages at a time |
-| Documents | Word, PowerPoint, OpenDocument, RTF | Text; structured paragraph and table blocks for DOCX and ODT |
+| Documents | Word (DOCX and legacy DOC), PowerPoint, OpenDocument, RTF | Text; structured paragraph and table blocks for DOCX and ODT; structured paragraph blocks for legacy DOC |
 | Spreadsheets | XLSX, XLS, ODS | Sheets, ranges and cell values, and row searches |
 | Archives | ZIP, TAR, GZIP, 7z, RAR | Listing and metadata |
 | Audio | WAV, MP3, FLAC | Metadata |
 | Changes | Git patches and diffs | Structured changes |
 
-Older DOC and PPT files are identified but not read. A chat attachment can be up to 25 MiB. Larger PDFs are reviewed where they are, without being attached.
+Legacy PPT files are identified but not read; legacy Word 97-2003 DOC files are read natively in-process. A chat attachment can be up to 25 MiB. Larger PDFs are reviewed where they are, without being attached.
 
 ### Spreadsheets
 
@@ -49,4 +49,4 @@ It does not grant access. The Host decides whether a file may be opened; the Dat
 
 Creating and editing Office documents, reading scanned text (OCR), fuller audio support and installable DataTypes are future work. A `.datatype` package is one of the five component kinds in the [SDK](../../sdk/Overview.md).
 
-**Status:** implemented for the formats above. Structured spreadsheet reading and structured DOCX/ODT document-block reading are implemented; native legacy DOC reading is in progress. Shared DataType operation values, including the structured-document blocks, are defined in the SDK contract.
+**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document-block reading and native legacy DOC reading are implemented. Shared DataType operation values, including the structured-document blocks, are defined in the SDK contract.
