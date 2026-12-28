@@ -33,7 +33,7 @@ Legacy Word 97-2003 DOC and PowerPoint 97-2003 PPT files are read natively in-pr
 
 ### Spreadsheets
 
-An Agent can open a workbook as a workbook. `read_sheet` returns a chosen sheet and range, and `find_rows` returns the rows that match a condition. The Agent can ask for what it needs instead of filling its context with a whole file.
+An Agent can open a workbook as a workbook. `read_sheet` returns a chosen sheet and range, and `find_rows` returns the rows that match a condition. The Agent can ask for what it needs instead of filling its context with a whole file. The shared SDK contract defines the typed cell and range edit values (with no formula recalculation); spreadsheet writing is not available in the application yet.
 
 [![An Agent answering a question from an Excel workbook](../../assets/screens/spreadsheet.webp)](../../assets/screens/spreadsheet.webp)
 
@@ -49,4 +49,4 @@ It does not grant access. The Host decides whether a file may be opened; the Dat
 
 Creating and editing Office documents, reading scanned text (OCR), fuller audio support and installable DataTypes are future work. A `.datatype` package is one of the five component kinds in the [SDK](../../sdk/Overview.md).
 
-**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document blocks, structured PPTX/ODP presentation slide blocks, and native legacy DOC/PPT reading are implemented. Shared DataType operation values, including structured document and presentation block values, are defined in the SDK contract.
+**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document blocks, structured PPTX/ODP presentation slide blocks, and native legacy DOC/PPT reading are implemented. Shared DataType operation values, including structured document and presentation block values and spreadsheet address/edit values, are defined in the SDK contract.

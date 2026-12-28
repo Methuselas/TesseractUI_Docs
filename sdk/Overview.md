@@ -38,7 +38,7 @@ Names such as `LIBS:` are *Assigns*, logical names for folders. [Skills](../arch
 
 | Part | Version | Purpose |
 | --- | --- | --- |
-| `tesseract-sdk-contract` | 0.6.0 | The shared types: function definitions, result meanings, versions, packages for format revisions 1 and 2, and structured document/presentation operation values. It has no dependencies |
+| `tesseract-sdk-contract` | 0.6.0 | The shared types: function definitions, result meanings, versions, packages for format revisions 1 and 2, structured document/presentation operation values, and spreadsheet address/edit operation values. It has no dependencies |
 | `tesseract-device-pack` | 0.3.3 | Turns a compiled Device into one `.device` file |
 | `tesseract-sdk-device` | 0.3.0 | Rust bindings for writing a Device |
 | `tesseract-sdk-library` | 0.1.0 | Rust bindings for writing a Library |
