@@ -39,6 +39,6 @@ Devices are the first component kind that can be built outside the application. 
 
 Strata support is built in this way, which makes it the first real test of the [SDK](../../sdk/Overview.md). Its component source is in the application repository at `devices/strata`, and the Host-side packaged Device runtime is `crates/devices/tesseract-wasm-device`. The other built-in Devices are meant to follow, so that a Device can be replaced on its own by swapping one file and reloading.
 
-Flyx remains an externally managed server today: TesseractUI reads and verifies the served model and can observe its `/v1/load` state, but does not yet start, stop, load or switch it. That lifecycle work needs the Host custody and shared residency decisions recorded in the Devices work plan.
+Flyx remains an externally managed server today: TesseractUI reads and verifies the served model and can observe its `/v1/load` state, but does not yet start, stop, load or switch it. That lifecycle work needs the Host custody and shared residency decisions to be settled first.
 
 **Status:** the Device layer is implemented. Each provider is qualified separately; see [Models and providers](../inference/Model-Runtime.md).
