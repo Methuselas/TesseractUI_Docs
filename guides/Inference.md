@@ -46,7 +46,7 @@ A smaller context is less of a handicap than it sounds. [Virtual Context Managem
 | --- | --- |
 | [Internal Llama Server](../architecture/inference/Internal-Llama-Server.md) | Most people. TesseractUI installs and runs llama.cpp |
 | Your own llama-swap or llama-server | If you already have one, or want full control |
-| Strata, Flyx | In development |
+| Strata, Flyx | Host-managed/packaged support implemented; live qualification in progress |
 
 Strata and Flyx suit different hardware. Flyx, for example, needs a newer generation of card than the RTX 2080.
 

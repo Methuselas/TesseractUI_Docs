@@ -13,8 +13,8 @@ The Model Runtime is where an Agent meets the intelligence it uses. It knows whi
 | **Codex** | Essentially fully working |
 | **OpenCode** | Almost complete, including support for using only free models |
 | **Antigravity** | In development. It runs, but does not receive Tesseract Tools or Skills yet |
-| **Anthropic API** | A direct connection is built, but not yet qualified |
-| **Strata**, **Flyx** | Support for these local servers is in development |
+| **Anthropic API** | A direct connection and SDK component are built, but not yet qualified live |
+| **Strata**, **Flyx** | Packaged SDK Device support and Host-managed Flyx server lifecycle are built; live qualification is in progress |
 
 You sign in to a provider with your own account or key, and its own terms and costs apply.
 

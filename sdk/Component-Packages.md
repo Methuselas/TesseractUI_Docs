@@ -64,12 +64,13 @@ The schema is closed. An unknown, missing or duplicated member rejects the packa
 
 ## What revision 2 changes
 
-Revision 2 (`format_revision: 2`, family interface 0.2.0 for Library and DataType; Device packages keep interface 0.1.0 and are written at revision 1) keeps revision 1 valid and adds four rules:
+Revision 2 (`format_revision: 2`) keeps revision 1 valid and lets Library, DataType and Device packages declare family interface `0.2.0`. Device `0.1.0` packages remain valid at revision 1 or 2. It adds these rules:
 
-- **Library functions carry their complete definition.** Every function states its full definition — results, examples, limits — so the Host enforces exactly what is advertised.
+- **Library functions carry their complete definition.** Every function states its full definition - results, examples, limits - so the Host enforces exactly what is advertised.
 - **Tools can reference Libraries.** A Tool may name the Library function it calls as an optional reference.
 - **DataTypes split format from handler.** `format_id` names the shared format and `handler_id` names this package's handler. Several packages may claim to recognize the same format; only the handler identity is exclusive, and a clash is reported. Recognition evidence (`recognition`) replaces bare signature lists.
 - **Operations are typed records.** A standard operation is a known name; a specialized one declares its own namespaced schema, which the Host validates. A specialized operation never becomes an Agent-facing Tool by existing.
+- **Devices can use interface 0.2.0.** Device `0.2.0` packages are revision 2 and add Host-mediated model control and named process profiles alongside endpoint access. The Host chooses and grants every profile; a manifest request is never a grant.
 
 Deferred invocation stays refused in every revision.
 

@@ -15,9 +15,9 @@ A Device does not pretend that all systems are alike. If one provider reports an
 | Codex | Codex | Working |
 | OpenCode | OpenCode, with an option to allow free models only | Almost complete |
 | Antigravity | Antigravity | In development |
-| Anthropic API | The Anthropic Messages API directly | Built, not yet qualified |
-| Flyx | A Flyx server that you manage | In development |
-| Strata | A Strata server, through a packaged WebAssembly component | In development |
+| Anthropic API | The Anthropic Messages API directly | SDK component built, not yet qualified live |
+| Flyx | A Flyx server that TesseractUI manages, or one you run yourself | Host-managed server and SDK component implemented; live qualification pending |
+| Strata | A Strata server, through a packaged WebAssembly component | Packaged Device implemented; live qualification pending |
 
 ## Other Devices
 
@@ -35,10 +35,12 @@ A Device does not pretend that all systems are alike. If one provider reports an
 
 ## Packaged Devices
 
-Devices are the first component kind that can be built outside the application. A packaged Device is a WebAssembly component with a small, closed set of abilities: describe itself, discover, activate, validate and infer. It can send HTTP requests only to the endpoints the Host has named for it. Every call starts with fresh memory and has limits on memory, time and output.
+Devices are the first component kind that can be built outside the application. A Device `0.1.0` package is a WebAssembly component with a small, closed set of abilities: describe itself, discover, activate, validate and infer. It can send HTTP requests only to the endpoints the Host has named for it. Device `0.2.0` packages add Host-mediated model control observation and named process profiles, still granted only by the Host. Every call starts with fresh memory and has limits on memory, time and output.
 
-Strata support is built in this way, which makes it the first real test of the [SDK](../../sdk/Overview.md). Its component source is in the application repository at `devices/strata`, and the Host-side packaged Device runtime is `crates/devices/tesseract-wasm-device`. The other built-in Devices are meant to follow, so that a Device can be replaced on its own by swapping one file and reloading.
+Strata and Flyx support are built in this way. Their component sources are in the application repository at `devices/strata` and `devices/flyx`; the Anthropic API component is at `devices/anthropic-api`; the Host-side packaged Device runtime is `crates/devices/tesseract-wasm-device`. A packaged Flyx Device is selected for Local discovery and inference when its package is installed, with the native path kept only as a fallback while no package is installed. The other built-in Devices are meant to follow, so that a Device can be replaced on its own by swapping one file and reloading.
 
-Flyx remains an externally managed server today: TesseractUI reads and verifies the served model and can observe its `/v1/load` state, but does not yet start, stop, load or switch it. That lifecycle work needs the Host custody and shared residency decisions to be settled first.
+Flyx now has a Host-managed server lifecycle: the owner configures an existing `flyx-models.json` read-only, and TesseractUI can start, load, switch, unload and stop only the server it launched. It also exposes the managed server's own dashboard in the Devices page. Servers started outside TesseractUI are only read and verified.
+
+Claude, Codex, OpenCode and Antigravity remain trusted native Host adapters because they drive provider CLI programs and need persistent custody. Their production adapters share the SDK's framing and protocol codecs where the contract allows; a Host-mediated CLI bridge for those programs is in development under DEV-33.
 
 **Status:** the Device layer is implemented. Each provider is qualified separately; see [Models and providers](../inference/Model-Runtime.md).

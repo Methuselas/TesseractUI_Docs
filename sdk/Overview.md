@@ -38,15 +38,17 @@ Names such as `LIBS:` are *Assigns*, logical names for folders. [Skills](../arch
 
 | Part | Version | Purpose |
 | --- | --- | --- |
-| `tesseract-sdk-contract` | 0.6.0 | The shared types: function definitions, result meanings, versions, packages for format revisions 1 and 2, structured document/presentation operation values, spreadsheet address/edit operation values, and raster create/transform operation values. It has no dependencies |
-| `tesseract-device-pack` | 0.3.3 | Turns a compiled Device into one `.device` file |
-| `tesseract-sdk-device` | 0.3.0 | Rust bindings for writing a Device |
+| `tesseract-sdk-contract` | 0.7.0 | The shared types: function definitions, result meanings, versions, packages for format revisions 1 and 2, structured document/presentation operation values, spreadsheet address/edit operation values, and raster create/transform operation values. It has no dependencies |
+| `tesseract-device-pack` | 0.4.0 | Turns a compiled Device into one `.device` file |
+| `tesseract-sdk-device` | 0.4.0 | Rust bindings for writing Device 0.1 and 0.2 components |
+| `tesseract-sdk-protocol` | 0.2.1 | Bounded provider wire codecs: framing, OpenAI and Anthropic Messages request/stream types, JSON-RPC helpers and the Claude Code stream-json codec. Pure and authority-free |
 | `tesseract-sdk-library` | 0.1.0 | Rust bindings for writing a Library |
 | `tesseract-sdk-datatype` | 0.1.0 | Rust bindings for writing a DataType |
 | `tesseract:device@0.1.0` | 0.1.0 | The Device interface, written in WIT |
+| `tesseract:device@0.2.0` | 0.2.0 | The Device interface with endpoints, model control and Host-mediated process profiles |
 | `tesseract:library@0.2.0` | 0.2.0 | The Library guest interface, written in WIT |
 | `tesseract:datatype@0.2.0` | 0.2.0 | The DataType guest interface, written in WIT |
-| Fixtures | | Echo Library/DataType and echo/hostile Device guests and an independent consumer, for testing |
+| Fixtures | | Echo Library/DataType and echo/hostile Device guests, a Claude CLI qualification guest and an independent consumer, for testing |
 
 ## Portable and contained
 
@@ -62,7 +64,7 @@ flowchart LR
     H -->|allows or refuses| X[Outside world]
 ```
 
-- **A closed set of imports.** A Device receives three things from the Host: send an HTTP request to an endpoint you configured, emit output, and ask whether it has been cancelled. It gets no files, sockets, programs, environment, clock or random numbers.
+- **A closed set of imports.** A Device receives only Host-mediated facilities: send an HTTP request to an endpoint you configured, open a named process profile the Host configured, emit output, and ask whether it has been cancelled. It gets no files, sockets, programs, environment, clock or random numbers directly.
 - **A fresh start for every call.** Nothing is left over from the last one.
 - **Limits** on memory, time and output.
 - **A request is not a grant.** A package can say what it would like and why. Only you can allow it.
@@ -71,7 +73,7 @@ flowchart LR
 
 ## What a Device looks like
 
-A Device implements five functions: `describe`, `discover`, `activate`, `validate` and `infer`. It translates between TesseractUI's requests and the format of one outside system. The Host keeps everything else: identity, history, scheduling and permission.
+A Device implements `describe`, `discover`, `activate`, `validate` and `infer`; Device 0.2 also adds Host-authorized control observation/load/unload. It translates between TesseractUI's requests and the format of one outside system. The Host keeps everything else: identity, history, scheduling and permission.
 
 Two rules from the contract show its character:
 
@@ -102,4 +104,4 @@ SDK-07 is a favourite of ours. A Local model on an ordinary computer should be a
 
 The contracts are licensed under MIT or Apache-2.0, at your choice, so that a component can carry the licence its author prefers. The specifications are CC BY 4.0.
 
-**Status:** version 0.6.0, unreleased. Contracts may still change before publication.
+**Status:** version 0.7.0, unreleased. Contracts may still change before publication.
