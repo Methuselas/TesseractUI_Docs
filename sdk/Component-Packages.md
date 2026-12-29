@@ -36,8 +36,6 @@ A component is distributed as exactly one file. Inside, it is an ordinary ZIP ar
 | Member | Meaning |
 | --- | --- |
 | `family` | Library, DataType, Tool, Device or Commodity. It must match the file extension and the folder |
-| --- | --- |
-| `family` | Library, DataType, Tool, Device or Commodity. It must match the file extension and the folder |
 | `provides`, `requires` | Capabilities offered and needed, with versions |
 | `entries` | Every other file in the package, with its exact size and SHA-256 |
 | `limits` | What the component asks for. The Host may lower it |
@@ -49,14 +47,7 @@ The schema is closed. An unknown, missing or duplicated member rejects the packa
 
 ## Limits
 
-| | Revision 1 |
-| --- | --- |
-| Package file | 32 MiB |
-| Manifest | 64 KiB |
-| Files inside | 256 |
-| Everything unpacked | 64 MiB |
-
-The same bounds hold for revision 2.
+| | Revision 1 and revision 2 |
 | --- | --- |
 | Package file | 32 MiB |
 | Manifest | 64 KiB |
@@ -71,11 +62,9 @@ The same bounds hold for revision 2.
 - **Device:** the outside system it speaks to and the operations it supports.
 - **Commodity:** a named area and the capabilities it brings together. It contains no code either.
 
-- **Commodity:** a named area and the capabilities it brings together. It contains no code either.
-
 ## What revision 2 changes
 
-Revision 2 (`format_revision: 2`, family interface 0.2.0) keeps revision 1 valid and adds four rules:
+Revision 2 (`format_revision: 2`, family interface 0.2.0 for Library and DataType; Device packages keep interface 0.1.0 and are written at revision 1) keeps revision 1 valid and adds four rules:
 
 - **Library functions carry their complete definition.** Every function states its full definition — results, examples, limits — so the Host enforces exactly what is advertised.
 - **Tools can reference Libraries.** A Tool may name the Library function it calls as an optional reference.
