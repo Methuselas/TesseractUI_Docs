@@ -33,13 +33,15 @@ Legacy Word 97-2003 DOC and PowerPoint 97-2003 PPT files are read natively in-pr
 
 ### Spreadsheets
 
-An Agent can open a workbook as a workbook. `read_sheet` returns a chosen sheet and range, and `find_rows` returns the rows that match a condition. The Agent can ask for what it needs instead of filling its context with a whole file. `edit_sheet` now makes typed cell and range edits in XLSX and ODS workbooks through a surgical patch with reopen verification, a create-only backup and stale/locked refusal; formula caches are never recalculated. Raster image creation, transformation and conversion across PNG, JPEG, GIF, BMP, TIFF and WebP are available through the native raster operations; model-facing create/transform tools remain a separate follow-up.
+An Agent can open a workbook as a workbook. `read_sheet` returns a chosen sheet and range, and `find_rows` returns the rows that match a condition. The Agent can ask for what it needs instead of filling its context with a whole file. `edit_sheet` now makes typed cell and range edits in XLSX and ODS workbooks through a surgical patch with reopen verification, a create-only backup and stale/locked refusal; formula caches are never recalculated. Raster image creation, transformation and conversion across PNG, JPEG, GIF, BMP, TIFF and WebP are wired end to end through the native raster operations and the `create_image` and `transform_image` tools.
 
 [![An Agent answering a question from an Excel workbook](../../assets/screens/spreadsheet.webp)](../../assets/screens/spreadsheet.webp)
 
 ### PDFs
 
 A long PDF is read in stages, up to four pages per turn. You can also mark a region of a page, which is useful for a chart, a table or a signature block.
+
+When the Owner provisions PdfCraft, the read-only `pdf` tool covers fixed `info`, `text`, `check` and `audit` commands, and `pdf_edit` covers `render` (PNG, JPEG, TIFF; PAM is refused), `edit`, `combine`, `extract`, `split` and bounded `batch` commands. The Owner-provisioned CLI runs only inside the supervised render worker with process-tree custody, deadline and output-growth limits, observed version match and installed-licence checks. Inputs are strictly screened PDFs; model-supplied text and extracted/OCR text pass the credential floor; outputs are re-identified by the Host and kept create-only in the workspace or temporarily behind a handle. PAM render output remains unsupported because no qualified PAM image identity exists.
 
 ## What a DataType does not do
 
@@ -49,4 +51,4 @@ It does not grant access. The Host decides whether a file may be opened; the Dat
 
 Creating and editing Office documents, reading scanned text (OCR), fuller audio support and installable DataTypes are future work. A `.datatype` package is one of the five component kinds in the [SDK](../../sdk/Overview.md).
 
-**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document blocks, structured PPTX/ODP presentation slide blocks, and native legacy DOC/PPT reading are implemented. Native XLSX/ODS editing is wired end-to-end through `edit_sheet`; native raster create, transform and six-format encode/write are implemented. Shared DataType operation values, including structured document and presentation block values, spreadsheet address/edit values, and raster create/transform values, are defined in the SDK contract.
+**Status:** implemented for the formats above. Structured spreadsheet reading, structured DOCX/ODT document blocks, structured PPTX/ODP presentation slide blocks, and native legacy DOC/PPT reading are implemented. Native XLSX/ODS editing is wired end-to-end through `edit_sheet`; native raster create, transform and six-format encode/write are implemented through `create_image` and `transform_image`; supervised PdfCraft-backed PDF commands are wired through `pdf` and `pdf_edit`. Shared DataType operation values, including structured document and presentation block values, document edit/create values, spreadsheet address/edit values, and raster create/transform values, are defined in the SDK contract.
