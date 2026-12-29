@@ -22,8 +22,8 @@ This page shows what works, what is being built and what comes later. It contain
 | Teams | Working, final acceptance pending |
 | Phone access | Working in the browser. Wider testing in progress |
 | OpenCode | Almost complete |
-| Antigravity | In development |
-| Strata and Flyx servers | In development |
+| Antigravity | Runs; Tesseract Tools channel not yet offered |
+| Strata and Flyx servers | Packaged support built; live qualification pending |
 | SDK | In development. First two steps done |
 | Interface | Redesign in progress |
 | Memory, Avatars, DLPFC, Computer Control | In design |
@@ -43,7 +43,7 @@ This page shows what works, what is being built and what comes later. It contain
 
 - **OpenCode:** a last live check. Support for using only free models is built.
 - **Antigravity:** it runs, but does not receive Tesseract Tools or Skills yet.
-- **Strata and Flyx:** support for two more local model servers.
+- **Strata and Flyx:** packaged support is built; live server and model qualification is still pending.
 - **Teams:** final acceptance. Group Chat works, but is slow with Local models because members answer one at a time, and it has not been fully tested yet.
 - **Phone access:** wider testing of files, approvals and reconnecting.
 - **The interface:** the screenshots you see are not the final design.

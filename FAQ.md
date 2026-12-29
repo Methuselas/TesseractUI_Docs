@@ -22,7 +22,7 @@ The private session inside a provider does not move, and models differ in abilit
 
 ## Which models can I use?
 
-Claude, Codex and Local models are essentially fully working. OpenCode is almost complete, including support for using only free models. Antigravity is in development. [Current state](architecture/inference/Model-Runtime.md)
+Claude, Codex and Local models are essentially fully working. OpenCode is almost complete, including support for using only free models. Antigravity runs but does not receive Tesseract Tools yet. Strata and Flyx are built as packaged local servers; live server/model qualification is pending. [Current state](architecture/inference/Model-Runtime.md)
 
 ## Do I have to install a llama server?
 

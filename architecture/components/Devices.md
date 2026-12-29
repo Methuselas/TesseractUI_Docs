@@ -13,11 +13,11 @@ A Device does not pretend that all systems are alike. If one provider reports an
 | llama-swap | The managed llama.cpp runtime, or a llama-swap / llama-server you run yourself | Working |
 | Claude | Claude Code | Working |
 | Codex | Codex | Working |
-| OpenCode | OpenCode, with an option to allow free models only | Almost complete |
-| Antigravity | Antigravity | In development |
-| Anthropic API | The Anthropic Messages API directly | SDK component built, not yet qualified live |
-| Flyx | A Flyx server that TesseractUI manages, or one you run yourself | Host-managed server and SDK component implemented; live qualification pending |
-| Strata | A Strata server, through a packaged WebAssembly component | Packaged Device implemented; live qualification pending |
+| OpenCode | OpenCode, with an option to allow free models only | Native Host adapter implemented; last live check pending |
+| Antigravity | Antigravity | Native Host adapter runs; Tesseract Tools channel deferred |
+| Anthropic API | The Anthropic Messages API directly | Native Host adapter is the production path; packaged SDK component built; Tesseract tool loop pending |
+| Flyx | A Flyx server that TesseractUI manages, or one you run yourself | Host-managed server and packaged SDK Device implemented; install, restart and packaged turns pass; live server/model qualification pending |
+| Strata | A Strata server, through a packaged WebAssembly component | Packaged SDK Device implemented; install, restart and installed control tests pass; live server qualification pending |
 
 ## Other Devices
 
@@ -41,6 +41,6 @@ Strata and Flyx support are built in this way. Their component sources are in th
 
 Flyx now has a Host-managed server lifecycle: the owner configures an existing `flyx-models.json` read-only, and TesseractUI can start, load, switch, unload and stop only the server it launched. It also exposes the managed server's own dashboard in the Devices page. Servers started outside TesseractUI are only read and verified.
 
-Claude, Codex, OpenCode and Antigravity remain trusted native Host adapters because they drive provider CLI programs and need persistent custody and provider-specific tool confinement. Their production adapters share the SDK's framing and protocol codecs where the contract allows. A Host-mediated process-profile bridge exists for SDK Devices, but exposing provider CLI stdio to an untrusted guest requires independently enforced provider effects and credential isolation that is not yet established; until that design is approved, CLI providers stay in the native Host adapters.
+Claude, Codex, OpenCode and Antigravity remain trusted native Host adapters because they drive provider CLI programs and need persistent custody and provider-specific tool confinement. Their production adapters share the SDK's framing and protocol codecs where the contract allows. The Anthropic API SDK package is built, but the native Host adapter remains the production path until its capabilities and composition are established. A Host-mediated process-profile bridge exists for SDK Devices, but exposing provider CLI stdio to an untrusted guest requires independently enforced provider effects and credential isolation that is not yet established; that CLI guest bridge was cancelled pending such a design, so CLI providers stay in the native Host adapters.
 
 **Status:** the Device layer is implemented. Each provider is qualified separately; see [Models and providers](../inference/Model-Runtime.md).

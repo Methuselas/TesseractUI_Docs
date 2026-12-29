@@ -11,10 +11,10 @@ The Model Runtime is where an Agent meets the intelligence it uses. It knows whi
 | **Local**, through the [Internal Llama Server](Internal-Llama-Server.md) or your own llama-swap / llama-server | Essentially fully working |
 | **Claude**, through Claude Code | Essentially fully working |
 | **Codex** | Essentially fully working |
-| **OpenCode** | Almost complete, including support for using only free models |
-| **Antigravity** | In development. It runs, but does not receive Tesseract Tools or Skills yet |
-| **Anthropic API** | A direct connection and SDK component are built, but not yet qualified live |
-| **Strata**, **Flyx** | Packaged SDK Device support and Host-managed Flyx server lifecycle are built; live qualification is in progress |
+| **OpenCode** | Native Host adapter implemented, including support for using only free models; last live check pending |
+| **Antigravity** | Native Host adapter runs, but does not receive Tesseract Tools or Skills yet |
+| **Anthropic API** | Direct native connection is the production path; packaged SDK component is built; Tesseract tool loop pending |
+| **Strata**, **Flyx** | Packaged SDK Devices built; Host-managed Flyx lifecycle and package install/restart tests pass; live server/model qualification pending |
 
 You sign in to a provider with your own account or key, and its own terms and costs apply.
 

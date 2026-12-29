@@ -5,7 +5,7 @@ The [website](https://methuselas.github.io/TesseractUI_Docs/) is `index.html`. T
 | Section | Headline | Message |
 | --- | --- | --- |
 | Hero | Amplify intelligence. Empower creativity. Build together. | A local-first workbench where your Agents, conversations and knowledge stay with you, and the model is a part you can change. |
-| Model sources | | Claude, Codex and Local work. OpenCode is almost complete. Antigravity, Strata and Flyx are in development. |
+| Model sources | | Claude, Codex and Local work. OpenCode is almost complete. Antigravity runs without Tesseract Tools yet. Strata and Flyx are built as packaged local servers; live qualification is pending. |
 | Models | Out of tokens? Swap the model. | Change models in the middle of a chat and the new one picks up where the last one left off. |
 | Features | Real work. Your rules. | Approvals, spreadsheets, Skills, and finding a model that fits your card. |
 | Context | Context, under glass. | The Context HUD, and the four levels of VCM. |

@@ -27,8 +27,8 @@ TesseractUI is a desktop workbench for AI Agents. Your conversations, files, ins
 | --- | --- |
 | Claude, Codex, Local | Essentially fully working |
 | OpenCode | Almost complete, including support for only free models |
-| Antigravity | In development |
-| Strata and Flyx servers | In development |
+| Antigravity | Runs; Tesseract Tools channel not yet offered |
+| Strata and Flyx servers | Packaged support built; live qualification pending |
 
 ## The hardware we design for
 

@@ -53,7 +53,7 @@ The **Model Tuning** tab has the settings of the engine in one place, and change
 
 ## Using your own server
 
-You can connect a llama-swap or llama-server that you run yourself. TesseractUI uses it and leaves its management to you. Support for two other local servers, **Strata** and **Flyx**, is in development.
+You can connect a llama-swap or llama-server that you run yourself. TesseractUI uses it and leaves its management to you. Support for two other local servers, **Strata** and **Flyx**, is built as packaged Devices; Flyx also has a Host-managed server lifecycle. Live server and model qualification for both is still pending.
 
 | | Managed | Your own server |
 | --- | --- | --- |

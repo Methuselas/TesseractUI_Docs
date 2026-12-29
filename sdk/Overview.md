@@ -20,7 +20,7 @@ Updating the Git Library or changing a Device will then mean dragging the new fi
 
 The core stays where it is: the Host, Exec and everything that decides about permission.
 
-*This is planned. At present only Devices can run as packages, and that support is not finished. Library and DataType Host adapters exist but remain inert until later SDK stages.*
+*This is planned. At present only Devices can run as packages, and that support is not finished: Strata and Flyx are built as packaged Devices, while Library and DataType Host adapters exist but remain inert until later SDK stages.*
 
 ## What you will be able to build
 
@@ -80,7 +80,7 @@ Two rules from the contract show its character:
 - **Never invent a list.** Models and options are what the provider reports. If they cannot be discovered, say so.
 - **Report counters only as they were received.** If the provider did not report its token use, it is *unknown*. It is not zero.
 
-[Strata](../architecture/inference/Model-Runtime.md) support is built as a packaged Device and is the first practical test of the contract.
+Strata and Flyx support is built as packaged Devices and is the first practical test of the contract.
 
 ## Progress
 
