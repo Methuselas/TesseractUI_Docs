@@ -41,6 +41,6 @@ Strata and Flyx support are built in this way. Their component sources are in th
 
 Flyx now has a Host-managed server lifecycle: the owner configures an existing `flyx-models.json` read-only, and TesseractUI can start, load, switch, unload and stop only the server it launched. It also exposes the managed server's own dashboard in the Devices page. Servers started outside TesseractUI are only read and verified.
 
-Claude, Codex, OpenCode and Antigravity remain trusted native Host adapters because they drive provider CLI programs and need persistent custody. Their production adapters share the SDK's framing and protocol codecs where the contract allows; a Host-mediated CLI bridge for those programs is in development under DEV-33.
+Claude, Codex, OpenCode and Antigravity remain trusted native Host adapters because they drive provider CLI programs and need persistent custody and provider-specific tool confinement. Their production adapters share the SDK's framing and protocol codecs where the contract allows. A Host-mediated process-profile bridge exists for SDK Devices, but exposing provider CLI stdio to an untrusted guest requires independently enforced provider effects and credential isolation that is not yet established; until that design is approved, CLI providers stay in the native Host adapters.
 
 **Status:** the Device layer is implemented. Each provider is qualified separately; see [Models and providers](../inference/Model-Runtime.md).
