@@ -37,6 +37,8 @@ A Device does not pretend that all systems are alike. If one provider reports an
 
 Devices are the first component kind that can be built outside the application. A packaged Device is a WebAssembly component with a small, closed set of abilities: describe itself, discover, activate, validate and infer. It can send HTTP requests only to the endpoints the Host has named for it. Every call starts with fresh memory and has limits on memory, time and output.
 
-Strata support is built in this way, which makes it the first real test of the [SDK](../../sdk/Overview.md). The built-in Devices are meant to follow, so that a Device can be replaced on its own by swapping one file and reloading.
+Strata support is built in this way, which makes it the first real test of the [SDK](../../sdk/Overview.md). Its component source is in the application repository at `devices/strata`, and the Host-side packaged Device runtime is `crates/devices/tesseract-wasm-device`. The other built-in Devices are meant to follow, so that a Device can be replaced on its own by swapping one file and reloading.
+
+Flyx remains an externally managed server today: TesseractUI reads and verifies the served model and can observe its `/v1/load` state, but does not yet start, stop, load or switch it. That lifecycle work needs the Host custody and shared residency decisions recorded in the Devices work plan.
 
 **Status:** the Device layer is implemented. Each provider is qualified separately; see [Models and providers](../inference/Model-Runtime.md).
