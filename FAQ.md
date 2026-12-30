@@ -44,6 +44,10 @@ The Agent does the work and holds the permissions. The Archetype is its role, fo
 
 A Tool is something an Agent can do. A Skill is know-how. A DataType understands a file format. [Components](architecture/components/Overview.md)
 
+## Can I connect outside MCP servers or legacy plugins?
+
+Yes, in development builds. Settings → MCP connects local or remote MCP servers and lets you expose chosen tools; Settings → Plugins imports Codex and Claude MCP/Skills and compatible OpenCode JS/TS plugins through a contained compatibility worker. Nothing starts or runs when you open the pages; servers and tools stay disabled until you enable, connect/expose and grant them to an Agent. External tools are treated as changing by default, so Read only withholds them and Ask for Approval asks you. Provider stores are only scanned and are never modified. [Tools](architecture/components/Tools.md) and [Permissions and approvals](architecture/Security.md) have the details.
+
 ## Can Agents work together?
 
 Yes, in development builds. A [Team](architecture/Teams.md) has a Lead, a task board, a plan and a Group Chat. Members can use different models. With Local models on one graphics card they take turns, which is slower.

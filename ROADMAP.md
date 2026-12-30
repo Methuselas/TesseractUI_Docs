@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Architecture](architecture/Overview.md) · [FAQ](FAQ.md)
 
-**Stage: pre-alpha. Last updated 26 December 2026.**
+**Stage: pre-alpha. Last updated 30 December 2026.**
 
 This page shows what works, what is being built and what comes later. It contains no dates and is not a promise. "Working" means working in development builds, which are not public yet.
 
@@ -15,6 +15,7 @@ This page shows what works, what is being built and what comes later. It contain
 | Internal Llama Server, Get models, resource limits | Working |
 | VCM and the Context HUD | Working. Tuning continues |
 | Tools, approvals and refusals | Working |
+| Outside MCP servers, legacy plugins and OpenCode compatibility | Working in development builds; Release qualification and acceptance pending |
 | Archetypes | Working, eleven roles |
 | Skills, and Skills in force | Working |
 | Structured spreadsheets | Working |
@@ -34,6 +35,7 @@ This page shows what works, what is being built and what comes later. It contain
 - **Local models without the setup.** TesseractUI installs, checks and runs llama.cpp, finds models on Hugging Face and suggests a version for your graphics card. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md)
 - **Resource limits.** You decide how much memory TesseractUI may use. The processed state of a conversation can also be parked on disk. This is not always faster.
 - **One contract for every Tool.** Results, refusals and approvals mean the same thing with every model that can use Tesseract Tools. Approvals were also checked on a physical Android phone. [Tools](architecture/components/Tools.md)
+- **Outside MCP servers and legacy plugins.** Add or import MCP servers with explicit connect, tool exposure and per-Agent grants; import Codex and Claude plugin MCP/Skills; run compatible OpenCode JS/TS custom tools in a contained worker with no Host file, network, process or secret access. [Tools](architecture/components/Tools.md) and [Permissions and approvals](architecture/Security.md)
 - **Archetypes.** Eleven roles for Agents, chats and Team members. [Archetypes](architecture/AAA/Archetypes.md)
 - **Teams.** A Lead, a task board, a plan with decisions, a Burndown List, Group Chat and an activity record. [Teams](architecture/Teams.md)
 - **Spreadsheets.** Agents read real rows, sheets and formulas. [DataTypes](architecture/components/DataTypes.md)
@@ -52,7 +54,7 @@ This page shows what works, what is being built and what comes later. It contain
 ## Next
 
 - **Testing on the hardware we design for:** an RTX 2080 with 32 GB of DRAM, and choosing models for a graphics card with 8 GB.
-- **Outside MCP servers:** connecting tools from other projects needs a design first.
+- **MCP servers and legacy plugins:** Release application qualification and final acceptance.
 - **More file formats** through DataTypes.
 
 ## Everything becomes a component

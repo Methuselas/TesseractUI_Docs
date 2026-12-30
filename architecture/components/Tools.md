@@ -71,8 +71,18 @@ Consecutive calls are grouped under one collapsible heading with counts and stat
 
 An opt-in pilot lets a supported Local model run two independent reads or file searches at the same time. It is off by default.
 
+## Outside MCP servers and legacy plugins
+
+You can connect outside MCP servers and import compatible legacy plugins from **Settings → MCP** and **Settings → Plugins**. Their tools use the same single Tool route, permissions, approvals, results and history as the built-in Tools.
+
+- **MCP servers.** Add a local command or a remote URL. Servers start disabled; **Test / Connect** is the explicit action that launches a local server or contacts a remote one, and opening Settings never starts or contacts anything. After connecting, choose which tools the server reported to expose. Each Agent then needs an explicit grant for each exposed tool.
+- **MCP safety.** External tools are treated as changing/Write by default, because a server's own annotations are not trusted. Read only hides them, Ask for Approval asks you through the usual approval dialog, and Full access allows only the tools that Agent was granted. Remote servers require HTTPS (loopback HTTP is allowed) with no hidden proxy, redirect or ambient credentials. OAuth is not supported yet. Credentials are stored write-only in the Host's protected credential store for your Windows account; server files and the Settings page hold only names.
+- **Legacy stores.** TesseractUI reads Codex, Claude Code and OpenCode stores without modifying them. Import copies what it supports into TesseractUI storage and leaves the provider's store untouched. Codex and Claude declarative plugins bring MCP server declarations and Skills; other pieces are reported honestly as unsupported.
+- **OpenCode JS/TS plugins.** Import, refresh and Retry load run the plugin only inside the contained compatibility worker, never when you open Settings or read the page. The worker has an embedded JavaScript engine with no filesystem, network, process, environment or secret access and exposes only a closed `@opencode-ai/plugin` tool shim. Unsupported APIs fail closed with a listed reason. Declared custom tools appear on the Plugins page; each tool must be explicitly exposed, the plugin enabled and each Agent granted the tool before a model can call it. They use the same changing/Write default, Read only, approval, timeout, cancellation and result bounds as other external tools.
+- **Current limits.** Each OpenCode tool call runs in a fresh contained worker, so plugin state does not carry between calls. Import supports a single entry module importing only `@opencode-ai/plugin`; local/relative module imports and host-call APIs fail closed. This is compatibility for legacy OpenCode plugins only, not a general scripting runtime.
+
 ## Next
 
-Using outside MCP servers is planned. Computer Control, in which an Agent operates other applications, is a proposal.
+Computer Control, in which an Agent operates other applications, is a proposal.
 
-**Status:** implemented and used daily. The shared Tool contract, results, refusals and approvals have been accepted. The final cross-provider qualification has passed on the Development build and awaits acceptance.
+**Status:** built-in Tools are implemented and used daily. The shared Tool contract, results, refusals and approvals have been accepted. The final cross-provider qualification has passed on the Development build and awaits acceptance. Outside MCP servers and legacy plugin tools are implemented in development builds; Release application qualification and final acceptance are pending.

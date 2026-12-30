@@ -17,6 +17,7 @@ TesseractUI is a desktop workbench for AI Agents. Your conversations, files, ins
 - **Swap models in the middle of a chat.** If you run out of Claude session tokens, move to Codex or a Local model. The new model picks up where the last one left off. [Models and providers](architecture/inference/Model-Runtime.md)
 - **Runs models on your own computer.** TesseractUI looks after llama.cpp for you, and helps you find a model that fits your graphics card. You can use your own llama server instead. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md)
 - **Asks before it acts.** Choose Read only, Ask for Approval or Full access for each chat. [Security](architecture/Security.md)
+- **Uses the tools you already have.** Add outside MCP servers or import legacy Codex, Claude Code and OpenCode plugins, with explicit grants, a contained worker for OpenCode JS/TS plugins, and the same approvals and history as built-in Tools. [Tools](architecture/components/Tools.md)
 - **Works as a Team.** A Lead plans and assigns work to other Agents, each with its own model and role. [Teams](architecture/Teams.md)
 - **Shows its context.** The Context HUD shows how full the window is and what is in it, while older work stays available in the exact history. [Virtual Context Management](architecture/context/Virtual-Context-Management.md)
 - **Goes with you.** Continue chats and answer approvals from your phone's browser. [Phone access](guides/Phone-Access.md)
