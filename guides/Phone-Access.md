@@ -26,10 +26,11 @@ The QR code contains only the address and no password. You can revoke a device a
 - Start a new chat, choose its Agent and select a folder on the computer.
 - **Approve or refuse** an action that an Agent is asking about.
 - Stop a running turn.
+- Change any setting, as on the computer.
 - Send files, and download files that an Agent delivers.
 - Open a [Team](../architecture/Teams.md), read along and write to a member.
 
-Changing the folder of an existing chat is possible only on the computer.
+Settings are the same as on the computer, so a paired phone can change anything the computer can. If you lose it, revoke it under **Settings → Remote Access** on the computer. File pickers are replaced by typing a path.
 
 <img src="../assets/screens/phone-chat.webp" alt="A TesseractUI chat at phone width" width="300">
 
