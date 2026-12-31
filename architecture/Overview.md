@@ -42,7 +42,7 @@ flowchart TD
 | [Teams](Teams.md) | Several Agents, one durable workspace | Implemented; acceptance pending |
 | [AAA](AAA/Overview.md) | Agent, Avatar, Archetype | Agents and Archetypes working; Avatars in design |
 | [Components](components/Overview.md) | Commodities, Libraries, Devices, DataTypes, Tools, Skills | Working |
-| [SDK](../sdk/Overview.md) | Building components outside the application | In development |
+| [SDK](../sdk/Overview.md) | Building six kinds of component outside the application; in the end, TesseractUI's own components ship this way too | In development |
 
 ## One turn, step by step
 

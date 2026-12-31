@@ -10,12 +10,19 @@ A Skill is reusable know-how: how to review a change, test a Rust crate or struc
 
 | Kind | What it is |
 | --- | --- |
-| Agent Skills folder | A folder with a `SKILL.md`, the widely used open format |
-| SkillForge release | A finished competence package of small, individually addressable cards |
+| Plain Agent Skill | A folder with a `SKILL.md`, the widely used open format. You can write one by hand |
+| SkillForge release | A finished competence package of small, individually addressable cards, built with PASS |
 
 SkillForge manufactures and distributes packages, and TesseractUI uses them. You need no authoring tools to install one. Both kinds live in one place, the `SKILLS:` folder, and are searched together.
 
 When several packages ship the same foundation card, the Metaskill Library keeps it once. Two different versions of a card are both kept and reported, so neither silently replaces the other.
+
+## Writing and packaging
+
+| Kind | Written with | Installed as | With the SDK |
+| --- | --- | --- | --- |
+| Plain Agent Skill | Any editor | A folder in `SKILLS:` | Planned: one of the [six component kinds](../../sdk/Overview.md). The single-file form is not yet decided or implemented |
+| SkillForge release | PASS | A folder in `SKILLS:` | Not an SDK component |
 
 ## Finding the right one
 

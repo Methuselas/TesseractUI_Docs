@@ -73,7 +73,7 @@ It is built on a much larger computer, Unicron: an i9 14400k with an RTX 4090 an
 | [Components overview](architecture/components/Overview.md) | The kinds of parts and how they differ |
 | [Commodities](architecture/components/Commodities.md) · [Libraries](architecture/components/Libraries.md) · [Devices](architecture/components/Devices.md) | Capabilities, shared functions and providers |
 | [DataTypes](architecture/components/DataTypes.md) · [Tools](architecture/components/Tools.md) · [Skills](architecture/components/Skills.md) | Files, actions and know-how |
-| [SDK](sdk/Overview.md) · [Component packages](sdk/Component-Packages.md) | Building your own. In development |
+| [SDK](sdk/Overview.md) · [Component packages](sdk/Component-Packages.md) | Building your own: six kinds of component. In development |
 
 **Models and guides**
 

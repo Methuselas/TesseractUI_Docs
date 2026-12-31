@@ -37,6 +37,6 @@ A Library reports what happened. It cannot grant itself access: the folder, conv
 
 ## Built-in and packaged
 
-Today's Libraries are compiled into the application. In time, each will become a single `.library` file that you can replace by dragging in a new one and reloading. The [SDK](../../sdk/Overview.md) defines that format.
+Today's Libraries are compiled into the application. The goal is that each is published through the SDK as a single `.library` file, removed from the executable, and replaced by dragging in a new one and reloading. The [SDK](../../sdk/Overview.md) defines that format; a package is checked and listed today but cannot run.
 
 **Status:** the catalogue and the Libraries above are implemented and in daily use in development builds. Loading a third-party Library is not available yet.

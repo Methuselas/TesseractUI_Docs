@@ -35,7 +35,7 @@ A component is distributed as exactly one file. Inside, it is an ordinary ZIP ar
 
 | Member | Meaning |
 | --- | --- |
-| `family` | Library, DataType, Tool, Device or Commodity. It must match the file extension and the folder |
+| `family` | Library, DataType, Tool, Device or Commodity today. It must match the file extension and the folder |
 | `provides`, `requires` | Capabilities offered and needed, with versions |
 | `entries` | Every other file in the package, with its exact size and SHA-256 |
 | `limits` | What the component asks for. The Host may lower it |
@@ -84,4 +84,8 @@ Deferred invocation stays refused in every revision.
 
 Changing one byte makes it a different package, which is checked again.
 
-**Status:** format revisions 1 and 2 are accepted and TesseractUI reads both for all five families. Today only Devices can be loaded and run.
+## Plain Agent Skills (planned)
+
+A sixth family, plain Agent Skills, is planned. The proposal is one `.skill` file holding `SKILL.md` and its bundled files, with the same manifest and digest checks as other packages, no code payload and no authority. It has **not been decided or implemented**: a `.skill` package is not accepted today. Skill folders keep working as they do now, and SkillForge releases are not SDK packages.
+
+**Status:** format revisions 1 and 2 are accepted and TesseractUI reads both for the five families above. Today only Devices can be loaded and run.

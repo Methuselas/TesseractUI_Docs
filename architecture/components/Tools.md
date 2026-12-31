@@ -81,6 +81,10 @@ You can connect outside MCP servers and import compatible legacy plugins from **
 - **OpenCode JS/TS plugins.** Import, refresh and Retry load run the plugin only inside the contained compatibility worker, never when you open Settings or read the page. The worker has an embedded JavaScript engine with no filesystem, network, process, environment or secret access and exposes only a closed `@opencode-ai/plugin` tool shim. Unsupported APIs fail closed with a listed reason. Declared custom tools appear on the Plugins page; each tool must be explicitly exposed, the plugin enabled and each Agent granted the tool before a model can call it. They use the same changing/Write default, Read only, approval, timeout, cancellation and result bounds as other external tools.
 - **Current limits.** Each OpenCode tool call runs in a fresh contained worker, so plugin state does not carry between calls. Import supports a single entry module importing only `@opencode-ai/plugin`; local/relative module imports and host-call APIs fail closed. This is compatibility for legacy OpenCode plugins only, not a general scripting runtime.
 
+## Tools as components
+
+Built-in Tools are compiled into the application today. The goal is that they are published through the [SDK](../../sdk/Overview.md) and removed from the executable. A `.tool` package is checked and listed now, but installed Tools are not yet offered to models.
+
 ## Next
 
 Computer Control, in which an Agent operates other applications, is a proposal.
