@@ -84,8 +84,8 @@ Deferred invocation stays refused in every revision.
 
 Changing one byte makes it a different package, which is checked again.
 
-## Plain Agent Skills (planned)
+## Plain Agent Skills
 
-A sixth family, plain Agent Skills, is planned. The proposal is one `.skill` file holding `SKILL.md` and its bundled files, with the same manifest and digest checks as other packages, no code payload and no authority. It has **not been decided or implemented**: a `.skill` package is not accepted today. Skill folders keep working as they do now, and SkillForge releases are not SDK packages.
+Plain Agent Skills are the sixth kind of component, but they do not use this package format. They stay ordinary folders with a `SKILL.md`. SkillForge releases are built with PASS and are not SDK packages.
 
 **Status:** format revisions 1 and 2 are accepted and TesseractUI reads both for the five families above. Today only Devices can be loaded and run.

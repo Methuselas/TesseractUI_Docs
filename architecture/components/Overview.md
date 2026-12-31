@@ -34,11 +34,11 @@ Take "search the web" as an example:
 - The *Web Device* makes the network connection.
 - A research *Skill* might tell the Agent how to judge the sources it finds.
 
-The separation lets each part be replaced or tested alone. It is also what makes the [SDK](../../sdk/Overview.md) possible: Libraries, DataTypes, Tools, Devices, Commodities and plain Agent Skills are the six kinds of component that a contributor will be able to package. That is the target: the first five have a package format, only Devices can run from one, and plain Skills have no SDK package yet. SkillForge skillsets are built with PASS, not with the SDK.
+The separation lets each part be replaced or tested alone. It is also what makes the [SDK](../../sdk/Overview.md) possible: Libraries, DataTypes, Tools, Devices, Commodities and plain Agent Skills are the six kinds of component that a contributor will be able to package. That is the target: the first five have a package format, only Devices can run from one. Plain Skills are not packaged: they stay folders with a `SKILL.md`. SkillForge skillsets are built with PASS, not with the SDK.
 
 ## One file each, eventually
 
-The plan is to publish every one of TesseractUI's own components in these six kinds through the SDK and remove them from the main executable, so that each is an individual file. To replace one, you will drag the new file into its folder and reload the application. The trusted core (Host, Exec, permissions, stored data, adapters, handlers and runtimes) stays native. Most components are still built in today, and the [SDK page](../../sdk/Overview.md#where-this-is-going-everything-becomes-a-component) shows how far this has come.
+The plan is to publish every one of TesseractUI's own components in these six kinds through the SDK and remove them from the main executable, so that each can be replaced on its own. To replace one, you will drag the new file (or Skill folder) into place and reload the application. The trusted core (Host, Exec, permissions, stored data, adapters, handlers and runtimes) stays native. Most components are still built in today, and the [SDK page](../../sdk/Overview.md#where-this-is-going-everything-becomes-a-component) shows how far this has come.
 
 ## Underneath
 

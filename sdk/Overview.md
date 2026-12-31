@@ -33,11 +33,11 @@ Six kinds of component. All of them are targets: none can yet be built, installe
 | [Tool](../architecture/components/Tools.md) | `.tool` | `TOOLS:` | A command that calls a Library function | Package is checked and listed; cannot be called |
 | [Device](../architecture/components/Devices.md) | `.device` | `DEVS:` | Support for another model server | Runs when you select it; support not finished |
 | [Commodity](../architecture/components/Commodities.md) | `.commodity` | `COMMODITIES:` | A named set of related capabilities | Package is checked and listed; not composed |
-| [Plain Agent Skill](../architecture/components/Skills.md) | `.skill` (proposed) | `SKILLS:` | A code-review method | Skill folders work; no SDK package yet |
+| [Plain Agent Skill](../architecture/components/Skills.md) | A folder with `SKILL.md` | `SKILLS:` | A code-review method | Skill folders work today |
 
 Names such as `LIBS:` are *Assigns*, logical names for folders.
 
-A **plain Agent Skill** is knowledge, not a program: packaging one grants it nothing. Its single-file form is still awaiting a decision. **SkillForge skillsets** are different. They are built with PASS and distributed by SkillForge; TesseractUI uses them, and the SDK does not build them.
+A **plain Agent Skill** is knowledge, not a program: packaging one grants it nothing. It stays an ordinary folder with a `SKILL.md`, the one exception to "one component is one file". **SkillForge skillsets** are different. They are built with PASS and distributed by SkillForge; TesseractUI uses them, and the SDK does not build them.
 
 ## What is in it
 

@@ -21,7 +21,7 @@ When several packages ship the same foundation card, the Metaskill Library keeps
 
 | Kind | Written with | Installed as | With the SDK |
 | --- | --- | --- | --- |
-| Plain Agent Skill | Any editor | A folder in `SKILLS:` | Planned: one of the [six component kinds](../../sdk/Overview.md). The single-file form is not yet decided or implemented |
+| Plain Agent Skill | Any editor | A folder in `SKILLS:` | One of the [six component kinds](../../sdk/Overview.md). It stays a folder; there is no package format |
 | SkillForge release | PASS | A folder in `SKILLS:` | Not an SDK component |
 
 ## Finding the right one
