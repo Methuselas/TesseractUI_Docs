@@ -12,27 +12,32 @@ One component is one file. You copy it into the right folder and restart Tessera
 
 ## Where this is going: everything becomes a component
 
-Today most Devices, Libraries, Tools and DataTypes are compiled into the application. Over time, each of them will become a component file of its own.
+Today most Devices, Libraries, Tools, DataTypes and Commodities are compiled into the application. The goal is that every one of TesseractUI's own components is published through the SDK as a file of its own and removed from the main executable.
 
 Updating the Git Library or changing a Device will then mean dragging the new file over the old one and reloading the application. The new one is running, and the rest of TesseractUI has not been touched. You will not have to wait for a complete new release because one part has improved.
 
 **WebAssembly** is what makes this practical. A component compiled to WebAssembly is one portable file, it runs in a sandbox instead of inside the application's own memory, and it can only use what the Host hands to it. That is also why a replacement can be tried without putting the rest of the application at risk.
 
-The core stays where it is: the Host, Exec and everything that decides about permission.
+The trusted core stays in the executable and stays native: the Host, Exec, permissions, stored data and custody, the adapters, the handlers and the runtimes.
 
 *This is planned. At present only Devices can run as packages, and that support is not finished: Strata and Flyx are built as packaged Devices, while Library and DataType Host adapters exist but remain inert until later SDK stages.*
 
 ## What you will be able to build
 
-| Kind | File | Goes in | Example |
-| --- | --- | --- | --- |
-| [Library](../architecture/components/Libraries.md) | `.library` | `LIBS:` | Audio metering |
-| [DataType](../architecture/components/DataTypes.md) | `.datatype` | `DATATYPES:` | A reader for a CAD format |
-| [Tool](../architecture/components/Tools.md) | `.tool` | `TOOLS:` | A command that calls a Library function |
-| [Device](../architecture/components/Devices.md) | `.device` | `DEVS:` | Support for another model server |
-| [Commodity](../architecture/components/Commodities.md) | `.commodity` | `COMMODITIES:` | A named set of related capabilities |
+Six kinds of component. All of them are targets: none can yet be built, installed and used by a third party from start to finish.
 
-Names such as `LIBS:` are *Assigns*, logical names for folders. [Skills](../architecture/components/Skills.md) are not SDK components. They are knowledge, not programs.
+| Kind | File | Goes in | Example | Today |
+| --- | --- | --- | --- | --- |
+| [Library](../architecture/components/Libraries.md) | `.library` | `LIBS:` | Audio metering | Package is checked and listed; cannot run |
+| [DataType](../architecture/components/DataTypes.md) | `.datatype` | `DATATYPES:` | A reader for a CAD format | Package is checked and listed; cannot run |
+| [Tool](../architecture/components/Tools.md) | `.tool` | `TOOLS:` | A command that calls a Library function | Package is checked and listed; cannot be called |
+| [Device](../architecture/components/Devices.md) | `.device` | `DEVS:` | Support for another model server | Runs when you select it; support not finished |
+| [Commodity](../architecture/components/Commodities.md) | `.commodity` | `COMMODITIES:` | A named set of related capabilities | Package is checked and listed; not composed |
+| [Plain Agent Skill](../architecture/components/Skills.md) | A folder with `SKILL.md` | `SKILLS:` | A code-review method | Skill folders work today |
+
+Names such as `LIBS:` are *Assigns*, logical names for folders.
+
+A **plain Agent Skill** is knowledge, not a program: packaging one grants it nothing. It stays an ordinary folder with a `SKILL.md`, the one exception to "one component is one file". **SkillForge skillsets** are different. They are built with PASS and distributed by SkillForge; TesseractUI uses them, and the SDK does not build them.
 
 ## What is in it
 

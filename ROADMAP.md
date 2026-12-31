@@ -59,7 +59,7 @@ This page shows what works, what is being built and what comes later. It contain
 
 ## Everything becomes a component
 
-This is the long-term shape of TesseractUI. Devices, Libraries, Tools, DataTypes and Commodities will each become a single file. To replace one, you drag in the new file and reload the app. WebAssembly makes this possible, because a component is portable, sandboxed and can only use what the Host gives it.
+This is the long-term shape of TesseractUI. Devices, Libraries, Tools, DataTypes, Commodities and plain Agent Skills are the six kinds of component. The goal is that every one of TesseractUI's own parts of these kinds is published through the SDK (as a single file, or for Skills the usual `SKILL.md` folder) and removed from the main executable, leaving the trusted core. To replace one, you drag in the new file and reload the app. WebAssembly makes this possible, because a component is portable, sandboxed and can only use what the Host gives it.
 
 | Step | State |
 | --- | --- |
@@ -67,7 +67,7 @@ This is the long-term shape of TesseractUI. Devices, Libraries, Tools, DataTypes
 | The application uses those contracts | Done |
 | Devices as packages | In progress |
 | Libraries, Tools, DataTypes and Commodities as packages | Planned |
-| Moving the built-in parts into their own files | Planned |
+| Publishing every built-in component through the SDK and removing it from the executable | Planned |
 | Publishing the SDK | Planned |
 
 [About the SDK](sdk/Overview.md) · [Component packages](sdk/Component-Packages.md)

@@ -44,4 +44,4 @@ Looks after one collection of Skills for the whole application. See [Skills](Ski
 
 On the Amiga, a Commodity was a small utility that the Commodities Exchange managed as one of a family. TesseractUI keeps the idea of small, named, centrally managed utilities. It does not reproduce the original programming interface.
 
-**Status:** the Commodity contract is approved, and the Tool, VCM and Skill Commodities are in use in development builds. Third-party Commodities will need the later stages of the [SDK](../../sdk/Overview.md).
+**Status:** the Commodity contract is approved, and the Tool, VCM and Skill Commodities are in use in development builds. Third-party Commodities will need the later stages of the [SDK](../../sdk/Overview.md): a `.commodity` package is checked and listed today, but not composed. The built-in ones are meant to be published through the SDK and leave the executable.
