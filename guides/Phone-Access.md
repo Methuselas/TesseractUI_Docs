@@ -28,7 +28,7 @@ The QR code contains only the address and no password. You can revoke a device a
 - Stop a running turn.
 - Change any setting, as on the computer.
 - Send files, and download files that an Agent delivers.
-- Open a [Team](../architecture/Teams.md), read along and write to a member.
+- Open a [Team](../architecture/Teams.md), read along, write to members or the Group Chat, and manage its members.
 
 Settings are the same as on the computer, so a paired phone can change anything the computer can. If you lose it, revoke it under **Settings → Remote Access** on the computer. File pickers are replaced by typing a path.
 
