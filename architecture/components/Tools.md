@@ -22,7 +22,11 @@ flowchart LR
 
 | Area | Tools | Notes |
 | --- | --- | --- |
-| Files | `read`, `glob`, `grep`, `write`, `edit` | In the chat's folder; other folders depend on the access level |
+| Files | `read`, `glob`, `grep`, `write`, `edit`, `apply_patch` | In the chat's folder; other folders depend on the access level. A patch can change several files |
+| Managing files | `delete`, `move`, `copy`, `make_dir` | One entry per call; nothing is replaced or removed recursively |
+| Notebooks | `notebook_read`, `notebook_edit` | Jupyter cells; outputs and metadata are kept |
+| Images | `generate_image` | Through the [route you choose](../../guides/Image-Generation.md) |
+| Questions | `ask_user_question` | The Agent asks, you answer in the chat |
 | Commands | `run`, `run_output` and background commands | Two minutes by default and ten at most in the foreground; background commands up to two hours |
 | Git | `git_inspect`, `git_history`, `git_diff` | Read-only |
 | Web | `web_search`, `web_fetch` | Search runs through a contained, configurable engine |
@@ -54,14 +58,14 @@ Claude Code, Codex and OpenCode bring tools of their own. TesseractUI offers its
 | Local | Yes; checked live |
 | Claude Code | Yes; checked live |
 | Codex | Yes; checked live |
-| OpenCode | Yes; the live check is still to be completed |
-| Antigravity | Not yet offered |
+| OpenCode | Yes; checked live |
+| Antigravity | Yes; checked live |
 
 ## When a model gets stuck
 
 A model that repeats a refused call is a common failure. After the third identical refusal the application tells it so. After the fifth it ends the turn, so a loop cannot run through your hardware or your allowance.
 
-Tool definitions take up context too. With Read only access the current set is ten Tools and about 3,900 tokens. With the other levels it is sixteen and about 6,300. An Agent only sees the Tools that apply to it.
+Tool definitions take up context too, so an Agent only sees the Tools that apply to it, and Read only access offers a smaller set.
 
 ## In the conversation
 

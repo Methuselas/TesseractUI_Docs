@@ -236,7 +236,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
 </div></div>
 
 <section class="engines" aria-label="Supported model sources"><ul class="wrap">
-<li><b>Claude</b><span class="st on">Working</span></li><li><b>Codex</b><span class="st on">Working</span></li><li><b>Local</b><span class="st on">Working</span></li><li><b>OpenCode</b><span class="st near">Almost complete</span></li><li><b>Antigravity</b><span class="st">In development</span></li><li><b>Strata and Flyx</b><span class="st">In development</span></li>
+<li><b>Claude</b><span class="st on">Working</span></li><li><b>Codex</b><span class="st on">Working</span></li><li><b>Local</b><span class="st on">Working</span></li><li><b>OpenCode</b><span class="st on">Working</span></li><li><b>Antigravity</b><span class="st on">Working</span></li><li><b>Strata and Flyx</b><span class="st">In development</span></li>
 </ul></section>
 
 <section class="section" id="swap"><div class="wrap swap">
@@ -308,8 +308,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
 </div></section>
 
 <section class="section" style="padding-top:20px"><div class="wrap board rise">
-<div><span class="tag">Design document, not built yet</span><h2>An Agent that <span class="glow">keeps its place.</span></h2><p class="lead">Models lose the thread. The planned DLPFC runtime would keep a work record for every Agent and give a short reminder when it is lost or repeating itself.</p><a class="more" href="https://github.com/Methuselas/TesseractUI_Docs/blob/main/architecture/context/DLPFC.md">Read the idea →</a></div>
+<div><span class="tag">Working in development builds</span><h2>An Agent that <span class="glow">keeps its place.</span></h2><p class="lead">Models lose the thread. The DLPFC runtime keeps a work record for every conversation, warns when a step repeats and stops it the third time.</p><a class="more" href="https://github.com/Methuselas/TesseractUI_Docs/blob/main/architecture/context/DLPFC.md">How it works →</a></div>
 <dl class="record" aria-label="Example of a work record"><dt>what am I doing?</dt><dd>Fixing the search in Orbit Notes</dd><dt>why?</dt><dd>One test expects it to ignore case</dd><dt>what is left?</dt><dd>Run the tests, then report</dd></dl>
+</div></section>
+
+<section class="section" id="setup" style="padding-top:20px"><div class="wrap">
+<h2 class="rise">Set it up. <span class="glow">Draw with it.</span></h2>
+<p class="lead">New and still being tested: TesseractUI prepares the server for you, and makes images on your own computer.</p>
+<div class="hw rise"><article><p>Guided server setup</p><p>Choose TesseractUI's own server, Flyx or Strata. It installs what is missing, adds your model and starts it.</p></article><article><p>Image generation</p><p>A built-in engine, an image API or your own ComfyUI. The chat model makes room on the graphics card and comes back afterwards.</p></article></div>
+<a class="more" href="https://github.com/Methuselas/TesseractUI_Docs/blob/main/guides/Image-Generation.md">About image generation →</a>
 </div></section>
 
 <section class="section" style="padding-top:20px"><div class="wrap">
@@ -322,7 +329,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
 <section class="section" id="status"><div class="wrap">
 <h2 class="rise">Where it stands</h2>
 <p class="lead">TesseractUI is pre-alpha and is used every day to build itself. There is no public download yet, and no promised date.</p>
-<div class="road"><section><h3>Working in development builds</h3><ul><li>Claude, Codex and Local models</li><li>Model swapping within a chat</li><li>VCM and the Context HUD</li><li>Tools, approvals and refusals</li><li>Skills, Archetypes and Teams</li><li>Managed llama.cpp and Get models</li><li>Phone access, spreadsheets and Trash</li></ul></section><section><h3>In progress</h3><ul><li>OpenCode, including free models only</li><li>Antigravity</li><li>Strata and Flyx servers</li><li>SDK and packaged Devices</li><li>Interface redesign</li><li>Testing on lower-end hardware</li></ul></section><section><h3>In design</h3><ul><li>Every component as a drop-in file</li><li>DLPFC runtime</li><li>Unified Memory</li><li>Avatars</li><li>Outside MCP servers</li></ul></section></div>
+<div class="road"><section><h3>Working in development builds</h3><ul><li>Claude, Codex, OpenCode and Local models</li><li>Model swapping within a chat</li><li>VCM and the Context HUD</li><li>Tools, approvals and refusals</li><li>Skills, Archetypes and Teams</li><li>Managed llama.cpp and Get models</li><li>Phone access, spreadsheets and Trash</li><li>DLPFC work record</li><li>Outside MCP servers</li></ul></section><section><h3>In progress</h3><ul><li>Antigravity</li><li>Strata and Flyx servers</li><li>Guided setup and image generation</li><li>SDK and packaged Devices</li><li>Interface redesign</li><li>Testing on lower-end hardware</li></ul></section><section><h3>In design</h3><ul><li>Every component as a drop-in file</li><li>Unified Memory</li><li>Avatars</li></ul></section></div>
 <div class="acts"><a class="btn go" href="https://github.com/Methuselas/TesseractUI_Docs/blob/main/ROADMAP.md">Full roadmap</a><a class="btn" href="https://github.com/Methuselas/TesseractUI_Docs/blob/main/FAQ.md">Questions and answers</a></div>
 </div></section>
 

@@ -37,7 +37,7 @@ flowchart TD
 | [Internal Llama Server](inference/Internal-Llama-Server.md) | Installs and runs llama.cpp for you | Working |
 | [Context Runtime and VCM](context/Virtual-Context-Management.md) | What a model sees now, and how it finds what it does not | Working |
 | [Objectives](context/Objectives.md) | The job, its rules and its corrections | Partly working |
-| [DLPFC](context/DLPFC.md) | An Agent's sense of place in its work | Design document |
+| [DLPFC](context/DLPFC.md) | An Agent's sense of place in its work | Working; silent by default |
 | [Memory](context/Memory.md) | What outlasts a conversation | Design |
 | [Teams](Teams.md) | Several Agents, one durable workspace | Implemented; acceptance pending |
 | [AAA](AAA/Overview.md) | Agent, Avatar, Archetype | Agents and Archetypes working; Avatars in design |

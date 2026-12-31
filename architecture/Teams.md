@@ -42,6 +42,10 @@ The Team Lead can keep a plan. It names a destination and records the decisions 
 
 [![Team plan with a destination and four decisions, one decided and one for the Owner](../assets/screens/team-plan.webp)](../assets/screens/team-plan.webp)
 
+## The Steward
+
+The Steward is software, not another Agent. It keeps the bookkeeping that would otherwise use the Lead's attention and context: which items returned, which are waiting to be checked and what is queued. It calls no model and schedules nothing.
+
 ## Group Chat
 
 The Team has a room in which you and all the members can talk. Each member takes its turn and sees what the others have said.
@@ -49,6 +53,8 @@ The Team has a room in which you and all the members can talk. Each member takes
 Group Chat works, but it is slow with Local models: members answer one at a time, and a different model may have to load for each answer. It has not been fully tested with every combination of models yet.
 
 [![Group Chat in which two members on different Local models answer the same question](../assets/screens/team-group-chat.webp)](../assets/screens/team-group-chat.webp)
+
+Member chats can be laid side by side or in a grid.
 
 ## One graphics card, several models
 

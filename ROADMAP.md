@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Architecture](architecture/Overview.md) · [FAQ](FAQ.md)
 
-**Stage: pre-alpha. Last updated 30 December 2026.**
+**Stage: pre-alpha. Last updated 31 December 2026.**
 
 This page shows what works, what is being built and what comes later. It contains no dates and is not a promise. "Working" means working in development builds, which are not public yet.
 
@@ -10,7 +10,7 @@ This page shows what works, what is being built and what comes later. It contain
 
 | Area | State |
 | --- | --- |
-| Claude, Codex and Local models | Essentially fully working |
+| Claude, Codex, OpenCode and Local models | Essentially fully working |
 | Model swapping within a chat | Working |
 | Internal Llama Server, Get models, resource limits | Working |
 | VCM and the Context HUD | Working. Tuning continues |
@@ -22,15 +22,23 @@ This page shows what works, what is being built and what comes later. It contain
 | Trash | Working |
 | Teams | Working, final acceptance pending |
 | Phone access | Working in the browser. Wider testing in progress |
-| OpenCode | Almost complete |
-| Antigravity | Runs; Tesseract Tools channel not yet offered |
-| Strata and Flyx servers | Packaged support built; live qualification pending |
+| Antigravity | Working with Tesseract Tools. Final qualification pending |
+| Strata and Flyx servers | Install, update and setup built; live qualification pending |
+| Guided server setup | Built; being tested |
+| Image generation | API and own-server routes working. Built-in engine and ComfyUI control built; being tested |
+| DLPFC work record | Working. Silent by default |
 | SDK | In development. First two steps done |
 | Interface | Redesign in progress |
-| Memory, Avatars, DLPFC, Computer Control | In design |
+| Memory, Avatars, Computer Control | In design |
 
 ## Recently finished
 
+- **DLPFC.** A work record for every conversation that warns about and then blocks a repeating step. [DLPFC](architecture/context/DLPFC.md)
+- **More file Tools.** Delete, move, copy, new folders, patches across several files and notebook editing. [Tools](architecture/components/Tools.md)
+- **Agents can ask you.** A question with options, answered in the chat. [Tools](architecture/components/Tools.md)
+- **History recall for every model source.** Claude, Codex and the others can search TesseractUI's exact history too. [VCM](architecture/context/Virtual-Context-Management.md)
+- **Thinking, shown.** Where a model exposes its thinking, the chat shows it and how long it took.
+- **Team Steward.** Software that keeps the Lead's bookkeeping, with no extra model. [Teams](architecture/Teams.md)
 - **Changing models in a chat.** A new model, also from another provider, picks up where the last one left off. [How it works](architecture/inference/Model-Runtime.md)
 - **Local models without the setup.** TesseractUI installs, checks and runs llama.cpp, finds models on Hugging Face and suggests a version for your graphics card. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md)
 - **Resource limits.** You decide how much memory TesseractUI may use. The processed state of a conversation can also be parked on disk. This is not always faster.
@@ -43,8 +51,8 @@ This page shows what works, what is being built and what comes later. It contain
 
 ## Being worked on
 
-- **OpenCode:** a last live check. Support for using only free models is built.
-- **Antigravity:** it runs, but does not receive Tesseract Tools or Skills yet.
+- **Antigravity:** final qualification with Tesseract Tools.
+- **Images and server setup:** trying the built-in engine, ComfyUI control and guided setup from start to finish.
 - **Strata and Flyx:** packaged support is built; live server and model qualification is still pending.
 - **Teams:** final acceptance. Group Chat works, but is slow with Local models because members answer one at a time, and it has not been fully tested yet.
 - **Phone access:** wider testing of files, approvals and reconnecting.
@@ -76,7 +84,6 @@ This is the long-term shape of TesseractUI. Devices, Libraries, Tools, DataTypes
 
 These exist as documents, not as features.
 
-- **[DLPFC](architecture/context/DLPFC.md):** an always-on record of what an Agent is doing, why, and what is left.
 - **[Memory](architecture/context/Memory.md):** lasting knowledge that belongs to a Skill, an Archetype or an Avatar.
 - **[Avatars](architecture/AAA/Avatars.md):** a personal identity that stays the same when the model changes.
 - **Computer Control:** letting an Agent use other applications, with your permission.

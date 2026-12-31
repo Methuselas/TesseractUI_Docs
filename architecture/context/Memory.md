@@ -10,7 +10,7 @@ Memory is for what should outlast a conversation. It is easy to confuse with thr
 | --- | --- | --- |
 | Exact history | What was said and done? | Implemented |
 | [VCM](Virtual-Context-Management.md) | What should the model see right now? | Implemented |
-| [DLPFC](DLPFC.md) | What am I doing, and what is left? | Design |
+| [DLPFC](DLPFC.md) | What am I doing, and what is left? | Implemented |
 | **Memory** | What is worth keeping after this chat? | Design |
 
 ## One system, three owners

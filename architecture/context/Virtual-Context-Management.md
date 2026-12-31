@@ -72,6 +72,6 @@ VCM does not guarantee perfect recall, instant searching of arbitrarily large hi
 
 ## Local models and providers
 
-VCM manages the context of **Local** models. Claude Code, Codex and other provider environments compact their own sessions. In both cases the exact conversation is stored by TesseractUI, which is why you can [swap models in the middle of a chat](../inference/Model-Runtime.md#swap-models-in-the-middle-of-a-chat).
+VCM manages the context of **Local** models. Claude Code, Codex and other provider environments compact their own sessions. In both cases the exact conversation is stored by TesseractUI, and a provider model can search it with `recall_conversation`, which is why you can [swap models in the middle of a chat](../inference/Model-Runtime.md#swap-models-in-the-middle-of-a-chat).
 
 **Status:** VCM is the default for Local conversations in development builds. Writing a summary still costs time on Local reasoning models, which is why it now happens only when the space is needed. Long-term [Memory](Memory.md) is a separate design.

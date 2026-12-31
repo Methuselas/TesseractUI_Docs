@@ -13,8 +13,8 @@ A Device does not pretend that all systems are alike. If one provider reports an
 | llama-swap | The managed llama.cpp runtime, or a llama-swap / llama-server you run yourself | Working |
 | Claude | Claude Code | Working |
 | Codex | Codex | Working |
-| OpenCode | OpenCode, with an option to allow free models only | Native Host adapter implemented; last live check pending |
-| Antigravity | Antigravity | Native Host adapter runs; Tesseract Tools channel deferred |
+| OpenCode | OpenCode, with an option to allow free models only | Working |
+| Antigravity | Antigravity | Native Host adapter with Tesseract Tools; final qualification pending |
 | Anthropic API | The Anthropic Messages API directly | Native Host adapter is the production path; packaged SDK component built; Tesseract tool loop pending |
 | Flyx | A Flyx server that TesseractUI manages, or one you run yourself | Host-managed server and packaged SDK Device implemented; install, restart and packaged turns pass; live server/model qualification pending |
 | Strata | A Strata server, through a packaged WebAssembly component | Packaged SDK Device implemented; install, restart and installed control tests pass; live server qualification pending |
@@ -25,6 +25,8 @@ A Device does not pretend that all systems are alike. If one provider reports an
 | --- | --- |
 | Web | Bounded page retrieval, and search through a contained SearXNG-compatible engine |
 | WebAssembly | Runs Devices built with the SDK in a sandbox |
+| Image | Image APIs, your own image server and [ComfyUI](../../guides/Image-Generation.md) |
+| Speech | Speech to text and text to speech on your computer |
 
 ## What a Device must do
 

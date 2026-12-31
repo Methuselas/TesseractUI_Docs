@@ -19,7 +19,10 @@ Libraries are opened by name and version through one catalogue in [Exec](../Exec
 | Teams | Lets a member post, claim work and report to its [Team](../Teams.md) | In a Team |
 | Objective | Holds an assignment, its tasks and its review gates | In a Local chat with an [Objective](../context/Objectives.md) |
 | Metaskill | Stores the foundation cards that several Skill packages share, once | No |
-| Archive | Reads ZIP, TAR, GZIP, 7z and RAR; creates ZIP, TAR and 7z; extracts safely | Not yet |
+| Archive | Reads ZIP, TAR, GZIP, 7z and RAR; creates ZIP, TAR and 7z; extracts safely | Through DataTypes |
+| Image | Generates an image and returns it as a verified attachment | Yes |
+| Speech | Turns speech into text and text into speech | Through `transcribe_media` |
+| MCP client | Talks to [outside MCP servers](Tools.md#outside-mcp-servers-and-legacy-plugins) | Their tools |
 | VCM | Builds summaries and lookups from exact history | Through recall |
 | Local Inference | The wire format, streaming and transport that local model servers have in common | No |
 

@@ -16,6 +16,9 @@ TesseractUI is a desktop workbench for AI Agents. Your conversations, files, ins
 
 - **Swap models in the middle of a chat.** If you run out of Claude session tokens, move to Codex or a Local model. The new model picks up where the last one left off. [Models and providers](architecture/inference/Model-Runtime.md)
 - **Runs models on your own computer.** TesseractUI looks after llama.cpp for you, and helps you find a model that fits your graphics card. You can use your own llama server instead. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md)
+- **Sets up the server for you.** A guided page installs llama.cpp, Flyx or Strata, adds a model and starts it. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md#guided-setup)
+- **Draws images.** With a built-in engine, an image API or your own ComfyUI. [Image generation](guides/Image-Generation.md)
+- **Keeps its place.** A work record shows what an Agent is doing and catches it repeating itself. [DLPFC](architecture/context/DLPFC.md)
 - **Asks before it acts.** Choose Read only, Ask for Approval or Full access for each chat. [Security](architecture/Security.md)
 - **Uses the tools you already have.** Add outside MCP servers or import legacy Codex, Claude Code and OpenCode plugins, with explicit grants, a contained worker for OpenCode JS/TS plugins, and the same approvals and history as built-in Tools. [Tools](architecture/components/Tools.md)
 - **Works as a Team.** A Lead plans and assigns work to other Agents, each with its own model and role. [Teams](architecture/Teams.md)
@@ -27,8 +30,8 @@ TesseractUI is a desktop workbench for AI Agents. Your conversations, files, ins
 | Source | State |
 | --- | --- |
 | Claude, Codex, Local | Essentially fully working |
-| OpenCode | Almost complete, including support for only free models |
-| Antigravity | Runs; Tesseract Tools channel not yet offered |
+| OpenCode | Working, including support for only free models |
+| Antigravity | Working with Tesseract Tools; final qualification pending |
 | Strata and Flyx servers | Packaged support built; live qualification pending |
 
 ## The hardware we design for
@@ -64,7 +67,7 @@ It is built on a much larger computer, Unicron: an i9 14400k with an RTX 4090 an
 | [Virtual Context Management](architecture/context/Virtual-Context-Management.md) | What the model sees, and why |
 | [Objectives](architecture/context/Objectives.md) | Keeping a goal in view |
 | [Memory](architecture/context/Memory.md) | Lasting knowledge. In design |
-| [DLPFC](architecture/context/DLPFC.md) | A work record for every Agent. In design |
+| [DLPFC](architecture/context/DLPFC.md) | A work record for every Agent |
 
 **Components**
 
@@ -82,6 +85,7 @@ It is built on a much larger computer, Unicron: an i9 14400k with an RTX 4090 an
 | [Models and providers](architecture/inference/Model-Runtime.md) | What is supported, and swapping |
 | [Internal Llama Server](architecture/inference/Internal-Llama-Server.md) | Local models without the setup |
 | [Local and remote inference](guides/Inference.md) | Which to choose, and hardware |
+| [Image generation](guides/Image-Generation.md) | The built-in engine, APIs and ComfyUI |
 | [Phone access](guides/Phone-Access.md) | Using TesseractUI from your phone |
 
 ## Our mission

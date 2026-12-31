@@ -2,9 +2,9 @@
 
 [Architecture](../Overview.md) · [Virtual Context Management](Virtual-Context-Management.md) · [Objectives](Objectives.md) · [Memory](Memory.md)
 
-> **Not implemented.** The DLPFC is in the design document phase. This page describes an intention, and details will change.
+> **Working in development builds.** The benefit has not yet been measured.
 
-The dorsolateral prefrontal cortex is the part of the brain associated with working memory and with keeping a plan in mind. The DLPFC runtime is named after it, because it is meant to do the same job for an Agent: **know what I am doing, why, and what is left.**
+The dorsolateral prefrontal cortex is the part of the brain associated with working memory and with keeping a plan in mind. The DLPFC runtime is named after it, because it does the same job for an Agent: **know what I am doing, why, and what is left.**
 
 ## The problem
 
@@ -23,27 +23,21 @@ flowchart LR
     C --> A
 ```
 
-Every Agent would have one record for each conversation:
+For each conversation, the record holds:
 
-- the request, its constraints, and what counts as done
-- the plan, the current task and what remains
-- the current activity, with one line on *what I am trying to find out*
-- decisions, and parts already proven to work
-- approaches that failed, with the reason
-- work set aside for a side question
-- whether each fact was observed, stated by the model, or unknown
+- the request, and your newest message
+- what the Agent is doing now
+- the plan and the current task
+- the activity of the turn: which Tools ran and how they turned out
 
-For example:
+The record keeps references and outcomes. It does not copy the content of your messages or files.
 
-> You have read this unchanged file three times. You were checking whether the reservation stays active during publication.
+## How it behaves
 
-## How it would behave
-
-- **It grounds and does not override.** The model keeps every judgement. The DLPFC gets no permissions and cannot overrule you.
-- **Silence is normal.** It speaks only if a reminder is needed, true and useful. If a reminder changes nothing, it does not repeat it.
-- **Three times is the signal.** A third identical read earns a reminder, not a ban. Running a test again after a change is not repetition.
-- **It returns to the last valid state,** not simply to the latest message.
-- **Rules can hold an action.** An action that would break a rule you set could be held until you answer. Silence never counts as approval.
+- **Silence is normal.** It speaks only when work is repeating itself.
+- **Twice earns a warning, three times a block.** A step that has already run since the last change, and answered the same, gets a warning the second time. The third time it is stopped before it runs, and the model receives a short brief: the job, the step, why repeating it is no use and what is already done.
+- **Then it starts over, once.** If the model loops again, the step is restarted from that brief. A loop after that ends the turn and says where it got stuck.
+- **A change resets the count.** Running a test again after editing the code is not repetition. Watching a long-running command is exempt.
 
 ## Where it fits
 
@@ -56,18 +50,17 @@ For example:
 
 If you have marked an [Objective, Constraint or Correction](Objectives.md), that stays authoritative. The DLPFC points to it and keeps no competing copy.
 
-It is not part of [Teams](../Teams.md), although "a team of one, with a plan and a task list" is a fair way to picture it. It would run for every Agent, in an ordinary chat, a project or a Team. It uses no second model.
+It is not part of [Teams](../Teams.md). It works in an ordinary chat, a project or a Team, and uses no second model. [Exec](../Exec.md) owns the place where the work runs, and Context Runtime decides what reaches the model.
 
-In component terms, it is a runtime with a small Library in front ("here is what I am doing now" and "where was I?"). [Exec](../Exec.md) owns the place where the record lives, and Context Runtime decides whether a reminder fits.
+## What you control
 
-## What you would control
-
-- One setting for the application: **Off**, **Silent** (keep the record and log what it would have said) or **On**. It would start on Silent.
-- A panel beside the chat that shows the job, the plan and anything set aside, where you can correct it.
-- The record would survive a restart and be deleted with its conversation.
+- One setting for the application, under the Model settings: **Off**, **Silent** or **On**. Silent is the default: the record is kept and the model is told nothing.
+- In **On** mode the model also receives its work tools, the state of the record and the reminders.
+- The **Work** view in a chat shows the record. It is read-only.
+- The record survives a restart and is deleted with its conversation.
 
 ## Open questions
 
-The benefit has not been demonstrated yet. The application can see that a file was read three times, but it cannot tell that a train of thought has drifted unless it breaks something on record. Providers also differ in what they let the application see and when a reminder can be delivered.
+The benefit has not been demonstrated yet. The application can see that a step is repeating, but it cannot tell that a train of thought has drifted unless it breaks something on record. Providers also differ in what they let the application see and when a reminder can be delivered.
 
-**Status:** design documents only. No code, and no date.
+**Status:** implemented in development builds. Silent by default.

@@ -22,7 +22,7 @@ The private session inside a provider does not move, and models differ in abilit
 
 ## Which models can I use?
 
-Claude, Codex and Local models are essentially fully working. OpenCode is almost complete, including support for using only free models. Antigravity runs but does not receive Tesseract Tools yet. Strata and Flyx are built as packaged local servers; live server/model qualification is pending. [Current state](architecture/inference/Model-Runtime.md)
+Claude, Codex, OpenCode and Local models are essentially fully working. OpenCode can be limited to free models. Antigravity works with Tesseract Tools; final qualification is pending. Strata and Flyx can be installed and set up from the application; live server/model qualification is pending. [Current state](architecture/inference/Model-Runtime.md)
 
 ## Do I have to install a llama server?
 
@@ -72,13 +72,13 @@ No. A remote model has to receive the text it works on, and some Tools use the i
 
 Yes. Deleted chats go to Trash, where you can restore them, delete them permanently or empty everything. After 30 days they are removed. Local recovery backups are separate and may still contain older data.
 
-## Can I build my own components?
-
-Not yet. The [SDK](sdk/Overview.md) is in development and has not been published. The plan is that every Device, Library, Tool and DataType becomes one WebAssembly file that you can drop in and replace.
-
 ## What is the DLPFC?
 
-A design for a runtime that remembers what an Agent is doing, why, and what is left. It has not been built. [The idea](architecture/context/DLPFC.md)
+A work record that keeps track of what an Agent is doing and what is left, and stops it from repeating the same step. It works in development builds and is silent unless you turn it on. [How it works](architecture/context/DLPFC.md)
+
+## Can TesseractUI make images?
+
+Yes, three ways: a built-in engine on your own graphics card, an image API, or your own ComfyUI. The first and last are new and still being tested. [Image generation](guides/Image-Generation.md)
 
 ## Can I help?
 

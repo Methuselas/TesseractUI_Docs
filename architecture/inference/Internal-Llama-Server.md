@@ -11,9 +11,19 @@ flowchart LR
     T --> C[Chat]
 ```
 
+## Guided setup
+
+The **Set up** page asks which server you want: TesseractUI's own, Flyx or Strata. It installs what is missing, adds the model you choose and starts it. You are asked to pick a build only when more than one could fit your computer.
+
+- **Your own server** and **Flyx** can use any model you have downloaded.
+- **Strata** downloads its models with its own installer, which TesseractUI runs for you.
+- Already have Flyx or Strata? TesseractUI can use and update your installation instead of adding a second one.
+
+You can choose the folder engines are installed in, and watch every server under **Monitors**. Guided setup is new and still being tested.
+
 ## Install the engine
 
-The **Runtime** page downloads official release builds and checks each file against its published digest before using it. Earlier versions are kept, so you can go back if an update causes trouble. The engine starts and stops with TesseractUI.
+The **Servers** page downloads official release builds and checks each file against its published digest before using it. Earlier versions are kept, so you can go back if an update causes trouble. The engine starts and stops with TesseractUI.
 
 ## Get a model
 
@@ -53,7 +63,7 @@ The **Model Tuning** tab has the settings of the engine in one place, and change
 
 ## Using your own server
 
-You can connect a llama-swap or llama-server that you run yourself. TesseractUI uses it and leaves its management to you. Support for two other local servers, **Strata** and **Flyx**, is built as packaged Devices; Flyx also has a Host-managed server lifecycle. Live server and model qualification for both is still pending.
+You can connect a llama-swap or llama-server that you run yourself. TesseractUI uses it and leaves its management to you. Two other local servers, **Strata** and **Flyx**, can be installed, updated and managed from TesseractUI, including editing Flyx presets. Live server and model qualification for both is still pending.
 
 | | Managed | Your own server |
 | --- | --- | --- |
