@@ -2,7 +2,7 @@
 
 [Architecture](../Overview.md) · [Virtual Context Management](Virtual-Context-Management.md) · [Objectives](Objectives.md) · [Memory](Memory.md)
 
-> **Confirmed working in development builds.** The benefit has not yet been measured.
+> **Confirmed working in development builds.** In use, it has pulled a Local Qwen4 model out of a Tool loop: after three or four tries it sent the model a context message, and the loop ended.
 
 The dorsolateral prefrontal cortex is the part of the brain associated with working memory and with keeping a plan in mind. The DLPFC runtime is named after it, because it does the same job for an Agent: **know what I am doing, why, and what is left.**
 
@@ -61,6 +61,6 @@ It is not part of [Teams](../Teams.md). It works in an ordinary chat, a project 
 
 ## Open questions
 
-The benefit has not been demonstrated yet. The application can see that a step is repeating, but it cannot tell that a train of thought has drifted unless it breaks something on record. Providers also differ in what they let the application see and when a reminder can be delivered.
+The application can see that a step is repeating, but it cannot tell that a train of thought has drifted unless it breaks something on record. Providers also differ in what they let the application see and when a reminder can be delivered.
 
 **Status:** confirmed working in development builds. Silent by default.
