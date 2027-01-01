@@ -36,7 +36,7 @@ flowchart LR
 | Delivery | `send_file` | Puts a file in the chat for you to download, on the phone too |
 | History | `recall_conversation` | Finds exact earlier messages and results |
 | Skills | `skill_find`, `skill_open`, `skill_read` | See [Skills](Skills.md) |
-| Teams | `team_read`, `team_message`, `team_report`, `team_manage`, `team_plan` | Only for a member of a [Team](../Teams.md) |
+| Teams | `team_read`, `team_message`, `team_report`, `team_manage`, `team_plan` | Only for a member of a [Team](../Teams.md). The Lead keeps the plan, board, Burndown and decisions; can amend live work, steer a run, and start Steward jobs and delegations |
 | Objectives | `objective_read`, `objective_update` | Only while an [Objective](../context/Objectives.md) is active in a Local chat |
 | Delegated Objectives | `objective_manage`, `objective_review`, `objective_decide` | Only for an Agent you have [delegated](../context/Objectives.md#delegating-to-an-agent) to; not in Group Chat |
 

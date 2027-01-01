@@ -17,7 +17,7 @@ Libraries are opened by name and version through one catalogue in [Exec](../Exec
 | Code | Asks [language servers you configure](Tools.md#code-intelligence) about the project's code | Yes |
 | File Transfer | Hands one verified file from the workspace to you in the chat | Yes |
 | Skill | Indexes, finds and opens [Skills](Skills.md) | Yes |
-| Teams | Lets a member post, claim work and report to its [Team](../Teams.md) | In a Team |
+| Teams | Runs a member's [Team](../Teams.md): plan, board, Burndown, mail, and the Steward's deterministic jobs, briefs and delegation | In a Team |
 | Objective | Holds an assignment, its tasks and its review gates | In a Local chat with an [Objective](../context/Objectives.md), and to Agents you [delegate](../context/Objectives.md#delegating-to-an-agent) to |
 | Metaskill | Stores the foundation cards that several Skill packages share, once | No |
 | Archive | Reads ZIP, TAR, GZIP, 7z and RAR; creates ZIP, TAR and 7z; extracts safely | Through DataTypes |
