@@ -88,4 +88,4 @@ Changing one byte makes it a different package, which is checked again.
 
 Plain Agent Skills are the sixth kind of component, but they do not use this package format. They stay ordinary folders with a `SKILL.md`. SkillForge releases are built with PASS and are not SDK packages.
 
-**Status:** format revisions 1 and 2 are accepted and TesseractUI reads both for the five families above. Today only Devices can be loaded and run.
+**Status:** format revisions 1 and 2 are accepted and TesseractUI reads both for the five families above. Today Devices can be loaded and run, and Tool packages can be switched on; the other families cannot yet.

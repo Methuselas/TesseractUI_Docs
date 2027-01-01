@@ -20,17 +20,17 @@ Updating the Git Library or changing a Device will then mean dragging the new fi
 
 The trusted core stays in the executable and stays native: the Host, Exec, permissions, stored data and custody, the adapters, the handlers and the runtimes.
 
-*This is planned. At present only Devices can run as packages, and that support is not finished: Strata and Flyx are built as packaged Devices, while Library and DataType Host adapters exist but remain inert until later SDK stages.*
+*Most of this is still ahead. Today two kinds of package do something: Devices run, and Tool packages can be switched on to give a built-in function a new name and a narrower set of arguments. Library and DataType packages have passed their loading and safety proof but cannot yet be switched on in the application.*
 
 ## What you will be able to build
 
-Six kinds of component. All of them are targets: none can yet be built, installed and used by a third party from start to finish.
+Six kinds of component. Tools are the furthest along: a Tool package can be built with the SDK, dropped in, switched on and called by a model. It can only point at a built-in Library, and it is switched on through the application's API because there is no screen for it yet.
 
 | Kind | File | Goes in | Example | Today |
 | --- | --- | --- | --- | --- |
 | [Library](../architecture/components/Libraries.md) | `.library` | `LIBS:` | Audio metering | Package is checked and listed; cannot run |
 | [DataType](../architecture/components/DataTypes.md) | `.datatype` | `DATATYPES:` | A reader for a CAD format | Package is checked and listed; cannot run |
-| [Tool](../architecture/components/Tools.md) | `.tool` | `TOOLS:` | A command that calls a Library function | Package is checked and listed; cannot be called |
+| [Tool](../architecture/components/Tools.md) | `.tool` | `TOOLS:` | A command that calls a Library function | Works for built-in Library functions; switched on through the API |
 | [Device](../architecture/components/Devices.md) | `.device` | `DEVS:` | Support for another model server | Runs when you select it; support not finished |
 | [Commodity](../architecture/components/Commodities.md) | `.commodity` | `COMMODITIES:` | A named set of related capabilities | Package is checked and listed; not composed |
 | [Plain Agent Skill](../architecture/components/Skills.md) | A folder with `SKILL.md` | `SKILLS:` | A code-review method | Skill folders work today |
@@ -45,6 +45,7 @@ A **plain Agent Skill** is knowledge, not a program: packaging one grants it not
 | --- | --- | --- |
 | `tesseract-sdk-contract` | 0.8.0 | The shared types: function definitions, result meanings, versions, packages for format revisions 1 and 2, structured document/presentation operation values, spreadsheet address, create and edit operation values (including formulas, basic cell formats and adding or renaming sheets), and raster create/transform operation values. It has no dependencies |
 | `tesseract-device-pack` | 0.4.0 | Turns a compiled Device into one `.device` file |
+| `tesseract-tool-pack` | 0.1.1 | Checks a Tool manifest and builds one `.tool` file |
 | `tesseract-sdk-device` | 0.4.0 | Rust bindings for writing Device 0.1 and 0.2 components |
 | `tesseract-sdk-protocol` | 0.2.1 | Bounded provider wire codecs: framing, OpenAI and Anthropic Messages request/stream types, JSON-RPC helpers and the Claude Code stream-json codec. Pure and authority-free |
 | `tesseract-sdk-library` | 0.1.0 | Rust bindings for writing a Library |
@@ -53,7 +54,7 @@ A **plain Agent Skill** is knowledge, not a program: packaging one grants it not
 | `tesseract:device@0.2.0` | 0.2.0 | The Device interface with endpoints, model control and Host-mediated process profiles |
 | `tesseract:library@0.2.0` | 0.2.0 | The Library guest interface, written in WIT |
 | `tesseract:datatype@0.2.0` | 0.2.0 | The DataType guest interface, written in WIT |
-| Fixtures | | Echo Library/DataType and echo/hostile Device guests, a Claude CLI qualification guest and an independent consumer, for testing |
+| Fixtures | | Echo Library/DataType and echo/hostile Device guests, echo and repository-history Tools, a Claude CLI qualification guest and an independent consumer, for testing |
 
 ## Portable and contained
 
@@ -93,10 +94,10 @@ Strata and Flyx support is built as packaged Devices and is the first practical 
 | --- | --- | --- |
 | SDK-01 | Public contract, separate from the application | Accepted |
 | SDK-02 | Single-file package format | Accepted |
-| SDK-03 | Loading and running components safely | Devices work. The application reads package revisions 1 and 2 for all five families; Library and DataType guest interfaces and inert Host adapters are implemented, but executable-profile qualification is not complete. Not yet accepted |
-| SDK-04 | Managing components: enabling, dependencies, conflicts | Not started |
+| SDK-03 | Loading and running components safely | Accepted for Devices, Libraries and DataTypes. Switching Libraries and DataTypes on belongs to SDK-04 |
+| SDK-04 | Managing components: enabling, dependencies, conflicts | Started. Tool packages can be switched on, replaced, rolled back and removed; other kinds cannot yet |
 | SDK-05 | Reference components, including an audio DataType | Not started |
-| SDK-06 | Contributor kit | Not started |
+| SDK-06 | Contributor kit | Started. Packaging helpers for Devices and Tools, and a Device authoring guide |
 | SDK-07 | A Local Agent contributing a component on its own | Not started |
 | SDK-08 | Separating the built-in parts into individual components | Not started |
 | SDK-09 | Complete integrated qualification | Not started |
@@ -109,4 +110,4 @@ SDK-07 is a favourite of ours. A Local model on an ordinary computer should be a
 
 The contracts are licensed under MIT or Apache-2.0, at your choice, so that a component can carry the licence its author prefers. The specifications are CC BY 4.0.
 
-**Status:** version 0.7.0, unreleased. Contracts may still change before publication.
+**Status:** version 0.8.0, unreleased. Contracts may still change before publication.

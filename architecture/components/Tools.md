@@ -104,7 +104,7 @@ You can connect outside MCP servers and import compatible legacy plugins from **
 
 ## Tools as components
 
-Built-in Tools are compiled into the application today. The goal is that they are published through the [SDK](../../sdk/Overview.md) and removed from the executable. A `.tool` package is checked and listed now, but installed Tools are not yet offered to models.
+Built-in Tools are compiled into the application today. The goal is that they are published through the [SDK](../../sdk/Overview.md) and removed from the executable. A `.tool` package can already be switched on through the application's API, and models can then call it. It gives a built-in function a second name and can only narrow what it accepts, so permissions and approvals are those of the built-in function. There is no screen for this yet.
 
 ## Next
 
