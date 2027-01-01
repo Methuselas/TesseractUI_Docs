@@ -90,7 +90,7 @@ On Windows Local turns with managed background processes, six more Tools are off
 | `run_stop` | Request cancellation of a managed job. |
 | `run_list` | List active and recent managed jobs in this conversation. |
 
-### DataTypes - files and media (24)
+### DataTypes - files and media (27)
 
 Automatic in chats, subject to the access level. Read Tools can inspect files, attachments and temporary handles; Write Tools create or change files or return a temporary handle.
 
@@ -98,6 +98,9 @@ Automatic in chats, subject to the access level. Read Tools can inspect files, a
 | --- | --- |
 | `inspect` | Identify a file, attachment or handle and return its metadata. |
 | `read_document` | Read document text or structured blocks (PDF, Word, OpenDocument, RTF, PowerPoint). |
+| `ocr` | Recognize text in a raster image or one PDF page with the embedded offline OCR engine. |
+| `inspect_media` | Read audio or video metadata such as format, duration, size and tracks. |
+| `extract_frame` | Extract one video frame at a chosen time as a PNG image to view. |
 | `view_pdf` | Review PDF pages or a region as an image. |
 | `read_sheet` | Read spreadsheet sheets, ranges and typed cells. |
 | `find_rows` | Find rows whose cell in one column matches a value. |
