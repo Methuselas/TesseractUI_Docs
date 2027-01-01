@@ -27,17 +27,34 @@ flowchart LR
 | Notebooks | `notebook_read`, `notebook_edit` | Jupyter cells; outputs and metadata are kept |
 | Images | `generate_image` | Through the [route you choose](../../guides/Image-Generation.md) |
 | Questions | `ask_user_question` | The Agent asks, you answer in the chat |
-| Commands | `run`, `run_output` and background commands | Two minutes by default and ten at most in the foreground; background commands up to two hours |
+| Commands | `run`, `run_output`, background commands and `run_monitor` | Two minutes by default and ten at most in the foreground; background commands up to two hours. `run_monitor` waits up to a minute for new output |
+| Code | `code_intelligence` | Definitions, references, implementations, hover text and diagnostics from [language servers you configure](#code-intelligence) |
 | Git | `git_inspect`, `git_history`, `git_diff` | Read-only |
 | Web | `web_search`, `web_fetch` | Search runs through a contained, configurable engine |
-| Files and data | `inspect`, `view_image`, `convert`, `read_sheet`, `find_rows` | Through [DataTypes](DataTypes.md) |
+| Reading files | `inspect`, `view_image`, `view_pdf`, `read_document`, `read_sheet`, `find_rows`, `list_archive` and others | Through [DataTypes](DataTypes.md) |
+| Making and changing files | `convert`, `create_document`, `edit_document`, `create_sheet`, `edit_sheet`, `extract_archive`, `create_archive` and others | Through [DataTypes](DataTypes.md) |
 | Delivery | `send_file` | Puts a file in the chat for you to download, on the phone too |
 | History | `recall_conversation` | Finds exact earlier messages and results |
 | Skills | `skill_find`, `skill_open`, `skill_read` | See [Skills](Skills.md) |
 | Teams | `team_read`, `team_message`, `team_report`, `team_manage`, `team_plan` | Only for a member of a [Team](../Teams.md) |
 | Objectives | `objective_read`, `objective_update` | Only while an [Objective](../context/Objectives.md) is active in a Local chat |
+| Delegated Objectives | `objective_manage`, `objective_review`, `objective_decide` | Only for an Agent you have [delegated](../context/Objectives.md#delegating-to-an-agent) to; not in Group Chat |
 
-Background commands carry on while the conversation continues. One conversation can have one, and the application can have four.
+Background commands carry on while the conversation continues. One conversation can have one, and the application can have four. Waiting for output happens inside a single `run_monitor` call; nothing wakes the Agent later.
+
+## Code intelligence
+
+`code_intelligence` asks a language server about a file in the project folder. TesseractUI ships no language server and downloads none: you list the ones you have installed in `lsp_servers.json` in TesseractUI's data folder.
+
+```json
+{
+  "servers": [
+    { "id": "rust", "command": "rust-analyzer", "languages": { "rs": "rust" } }
+  ]
+}
+```
+
+The tool never edits a file, but a language server runs as your Windows account and may execute what a project tells its toolchain to. It therefore counts as a changing Tool: Read only does not offer it, and Ask for Approval asks first. Idle servers are stopped, and one that keeps failing is not restarted for a while.
 
 ## Three access levels
 
