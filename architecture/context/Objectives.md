@@ -38,4 +38,4 @@ By default only you create, assign and accept Objectives. You can hand parts of 
 
 At present these grants are made through the application's API; there is no screen for them yet.
 
-**Status:** marking messages works in development builds. The tracked execution record is implemented for Local models, but its live qualification is not complete, so it should not be the only record of important work.
+**Status:** working in development builds. Marking messages and the tracked execution record, which is for Local models, are confirmed working.

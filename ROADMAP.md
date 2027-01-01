@@ -20,7 +20,7 @@ This page shows what works, what is being built and what comes later. It contain
 | Skills, and Skills in force | Working |
 | Documents, spreadsheets, presentations, PDFs and archives | Working in development builds |
 | Code intelligence | Working with language servers you configure |
-| Delegated Objectives | Built; granted through the API, no screen yet |
+| Objectives | Working. Delegating them to an Agent is done through the API; no screen yet |
 | Trash | Working |
 | Teams | Working, final acceptance pending |
 | Phone access | Working in the browser. Wider testing in progress |
