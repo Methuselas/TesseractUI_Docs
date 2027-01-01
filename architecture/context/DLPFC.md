@@ -30,7 +30,7 @@ For each conversation, the record holds:
 - the plan and the current task
 - the activity of the turn: which Tools ran and how they turned out
 
-The record keeps references and outcomes. It does not copy the content of your messages or files.
+The record keeps references and outcomes. It does not copy the content of your messages or files. The model can add short notes, such as a decision or an approach it has ruled out. Each note points to exact messages or Tool results, including failed calls, which the model can open again with `recall_conversation`.
 
 ## How it behaves
 

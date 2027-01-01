@@ -25,4 +25,17 @@ Behind the button is a small execution record that belongs to the application an
 
 "The Agent said it was done" therefore never becomes "it was accepted".
 
+An Agent can also correct its own plan: it can edit or withdraw tasks that it added. A withdrawn task stays in the history. Tasks that came with the assignment, and reviewed tasks, cannot be changed this way.
+
+## Delegating to an Agent
+
+By default only you create, assign and accept Objectives. You can hand parts of that to a chosen Agent. Each grant is separate and can be withdrawn, and leading a Team grants none of them.
+
+| Grant | The Agent may | It still may not |
+| --- | --- | --- |
+| **Manage or create** | Create an unassigned Objective and move a delegated one through its lifecycle, including retrying a failed task | Assign work to itself, cancel, close, review or delete |
+| **Review** | Read the assignment, attempts and recorded evidence, and record the verification or acceptance you designated it for | Decide work that was assigned to it |
+
+At present these grants are made through the application's API; there is no screen for them yet.
+
 **Status:** marking messages works in development builds. The tracked execution record is implemented for Local models, but its live qualification is not complete, so it should not be the only record of important work.

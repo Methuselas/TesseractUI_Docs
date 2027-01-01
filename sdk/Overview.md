@@ -43,7 +43,7 @@ A **plain Agent Skill** is knowledge, not a program: packaging one grants it not
 
 | Part | Version | Purpose |
 | --- | --- | --- |
-| `tesseract-sdk-contract` | 0.7.0 | The shared types: function definitions, result meanings, versions, packages for format revisions 1 and 2, structured document/presentation operation values, spreadsheet address/edit operation values, and raster create/transform operation values. It has no dependencies |
+| `tesseract-sdk-contract` | 0.8.0 | The shared types: function definitions, result meanings, versions, packages for format revisions 1 and 2, structured document/presentation operation values, spreadsheet address, create and edit operation values (including formulas, basic cell formats and adding or renaming sheets), and raster create/transform operation values. It has no dependencies |
 | `tesseract-device-pack` | 0.4.0 | Turns a compiled Device into one `.device` file |
 | `tesseract-sdk-device` | 0.4.0 | Rust bindings for writing Device 0.1 and 0.2 components |
 | `tesseract-sdk-protocol` | 0.2.1 | Bounded provider wire codecs: framing, OpenAI and Anthropic Messages request/stream types, JSON-RPC helpers and the Claude Code stream-json codec. Pure and authority-free |

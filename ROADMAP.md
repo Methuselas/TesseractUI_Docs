@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Architecture](architecture/Overview.md) · [FAQ](FAQ.md)
 
-**Stage: pre-alpha. Last updated 31 December 2026.**
+**Stage: pre-alpha. Last updated 1 January 2027.**
 
 This page shows what works, what is being built and what comes later. It contains no dates and is not a promise. "Working" means working in development builds, which are not public yet.
 
@@ -18,7 +18,9 @@ This page shows what works, what is being built and what comes later. It contain
 | Outside MCP servers, legacy plugins and OpenCode compatibility | Working in development builds; Release qualification and acceptance pending |
 | Archetypes | Working, eleven roles |
 | Skills, and Skills in force | Working |
-| Structured spreadsheets | Working |
+| Documents, spreadsheets, presentations, PDFs and archives | Working in development builds |
+| Code intelligence | Working with language servers you configure |
+| Delegated Objectives | Built; granted through the API, no screen yet |
 | Trash | Working |
 | Teams | Working, final acceptance pending |
 | Phone access | Working in the browser. Wider testing in progress |
@@ -33,6 +35,10 @@ This page shows what works, what is being built and what comes later. It contain
 
 ## Recently finished
 
+- **Working with documents.** Agents read document text, view PDF and Office pages, create and edit Word documents, spreadsheets with formulas and presentations, convert text encodings, and list and extract archives. [DataTypes](architecture/components/DataTypes.md)
+- **Code intelligence.** Definitions, references and diagnostics from your own language servers. [Tools](architecture/components/Tools.md)
+- **Delegated Objectives.** You can let a chosen Agent manage or review Objectives. [Objectives](architecture/context/Objectives.md)
+- **Waiting for a command.** An Agent can wait for new output from a background command. [Tools](architecture/components/Tools.md)
 - **DLPFC.** A work record for every conversation that warns about and then blocks a repeating step. [DLPFC](architecture/context/DLPFC.md)
 - **More file Tools.** Delete, move, copy, new folders, patches across several files and notebook editing. [Tools](architecture/components/Tools.md)
 - **Agents can ask you.** A question with options, answered in the chat. [Tools](architecture/components/Tools.md)
