@@ -30,7 +30,7 @@ For each conversation, the record holds:
 - the plan and the current task
 - the activity of the turn: which Tools ran and how they turned out
 
-The record keeps references and outcomes. It does not copy the content of your messages or files. The model can add short notes, such as a decision or an approach it has ruled out. Each note points to exact messages or Tool results, including failed calls, which the model can open again with `recall_conversation`.
+The record keeps references and outcomes. It does not copy the content of your messages or files. The model can add short notes, such as a decision or an approach it has ruled out. Each note points to exact messages or Tool results, including failed calls, which the model can open again with `recall_conversation`. Notes belong to the job where they were recorded: starting or resuming a job shows only that job's notes in the work-state note, while the full record still lists older notes with their job marked.
 
 ## How it behaves
 
@@ -55,7 +55,8 @@ It is not part of [Teams](../Teams.md). It works in an ordinary chat, a project 
 ## What you control
 
 - One setting for the application, under the Model settings: **Off**, **Silent** or **On**. Silent is the default: the record is kept and the model is told nothing.
-- In **On** mode the model also receives its work tools, the state of the record and the reminders.
+- In **On** mode the model also receives its work tools, the state of the record and the reminders, plus a compact note with the current Plan, Burndown and Tasks state for the chat or Team (at most 2 KiB).
+- **Rules come from you.** The model can record a simple rule (for a file change, command or web call) only when you state it in your own message. A call that would break a recorded rule is held for your decision; text from files, tool results or the model never creates a rule.
 - The **Work** view in a chat shows the record. It is read-only.
 - The record survives a restart and is deleted with its conversation.
 
@@ -63,4 +64,4 @@ It is not part of [Teams](../Teams.md). It works in an ordinary chat, a project 
 
 The application can see that a step is repeating, but it cannot tell that a train of thought has drifted unless it breaks something on record. Providers also differ in what they let the application see and when a reminder can be delivered.
 
-**Status:** confirmed working in development builds. Silent by default.
+**Status:** confirmed working in development builds, including Owner-stated rules and job-scoped notes. Silent by default.

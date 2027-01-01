@@ -30,7 +30,7 @@ flowchart LR
 | Commands | `run`, `run_output`, background commands and `run_monitor` | Two minutes by default and ten at most in the foreground; background commands up to two hours. `run_monitor` waits up to a minute for new output |
 | Code | `code_intelligence` | Definitions, references, implementations, hover text and diagnostics from [language servers you configure](#code-intelligence) |
 | Git | `git_inspect`, `git_history`, `git_diff` | Read-only |
-| Web | `web_search`, `web_fetch` | Search runs through a contained engine you enable (RustXNG/sources) or an optional hosted Brave/Exa API key; blocked and only-these-sites lists narrow results and fetch |
+| Web | `web_search`, `web_fetch` | Search runs through a contained engine you enable (RustXNG/sources) or an optional hosted Brave/Exa API key; blocked and only-these-sites lists narrow results and fetch; `web_fetch` extracts main content with a short-lived cache |
 | Reading files | `inspect`, `view_image`, `view_pdf`, `read_document`, `read_sheet`, `find_rows`, `list_archive` and others | Through [DataTypes](DataTypes.md) |
 | Making and changing files | `convert`, `create_document`, `edit_document`, `create_sheet`, `edit_sheet`, `extract_archive`, `create_archive` and others | Through [DataTypes](DataTypes.md) |
 | Delivery | `send_file` | Puts a file in the chat for you to download, on the phone too |
@@ -56,13 +56,15 @@ Background commands carry on while the conversation continues. One conversation 
 
 The tool never edits a file, but a language server runs as your Windows account and may execute what a project tells its toolchain to. It therefore counts as a changing Tool: Read only does not offer it, and Ask for Approval asks first. Idle servers are stopped, and one that keeps failing is not restarted for a while.
 
-## Web search
+## Web search and fetch
 
 `web_search` runs through the contained Web engine: search source identities and locales come from that engine's own catalog, never from a hard-coded list. In **Settings → Web search** you choose which sources are enabled and may add one or both hosted providers, **Brave** (`braveapi`) and **Exa** (`exaapi`), by entering your API key. Keys are stored write-only in the Host's protected credential store and are never shown again; a missing or refused key reports `authentication_required` instead of pretending results exist. A failed search has its own honest summary and never reads as snippets.
 
+`web_fetch` returns the page's main readable content as untrusted Markdown: it selects the main/article/content region, drops navigation and other page furniture, and keeps headings, lists, code blocks, tables and links. It keeps a short-lived copy of recent pages in memory (at most 5 minutes, 16 pages and 8 MiB); the page's `Cache-Control` can shorten that or forbid storing it, and `no-store` is never kept. Continuing a long page reads one held copy instead of downloading it again. Every reuse rechecks the caller's destinations, blocked/only-these-sites lists and revocation. Results report `redirected` when redirects were followed, `redirect_host` (host only; never contacted) when a redirect was refused, and `cached_age_seconds` when a new read comes from a held copy.
+
 - **Blocked sites** and **Only these sites** narrow search results and `web_fetch`; they never grant a destination and do not change which engines are contacted.
 - No engine is enabled by default, and TesseractUI chooses no silent default endpoint. On a fresh data root `web_search` reports that no engine is selected until you configure the Web tools/search backend. A SearXNG-compatible configured endpoint is also supported through the Web configuration.
-- `web_search`/`web_fetch` stay declared changing/Write Tools; no JavaScript rendering or browser is used; there is no new egress permission.
+- `web_search`/`web_fetch` stay declared changing/Write Tools; no JavaScript rendering or browser is used; there is no new egress permission. `web_fetch` keeps the 16 KiB default / 64 KiB maximum result bounds.
 
 ## Three access levels
 
@@ -123,4 +125,4 @@ Built-in Tools are compiled into the application today. The goal is that they ar
 
 Computer Control, in which an Agent operates other applications, is a proposal.
 
-**Status:** built-in Tools are implemented and used daily. The shared Tool contract, results, refusals and approvals have been accepted; OpenCode live checks (lists, calls, refusals, Stop at approval, Stop/timeout, five identical refusals) were accepted and BUG-0367 (OpenCode importing a legacy user `auth.json` into the per-Model database) is fixed by per-Model OpenCode data/state folders and credential-row cleanup. The per-Model Use Tesseract Tools box, hosted Brave/Exa search keys and only-these-sites filtering are implemented in the current release candidate; hosted live search with a real key and packaged Settings checks remain to be qualified. Antigravity live checks passed with the limitations listed above. Outside MCP servers and legacy plugin tools are implemented in development builds; Release application qualification and final acceptance are pending.
+**Status:** built-in Tools are implemented and used daily. The shared Tool contract, results, refusals and approvals have been accepted; OpenCode live checks (lists, calls, refusals, Stop at approval, Stop/timeout, five identical refusals) were accepted and BUG-0367 (OpenCode importing a legacy user `auth.json` into the per-Model database) is fixed by per-Model OpenCode data/state folders and credential-row cleanup. Web fetch main-content extraction, short-lived page caching and redirect-host reporting are implemented in the current release candidate. The per-Model Use Tesseract Tools box, hosted Brave/Exa search keys and only-these-sites filtering are implemented in the current release candidate; hosted live search with a real key and packaged Settings checks remain to be qualified. Antigravity live checks passed with the limitations listed above. Outside MCP servers and legacy plugin tools are implemented in development builds; Release application qualification and final acceptance are pending.

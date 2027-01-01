@@ -42,6 +42,8 @@ This page shows what works, what is being built and what comes later. It contain
 - **DLPFC.** A work record for every conversation that warns about and then blocks a repeating step. [DLPFC](architecture/context/DLPFC.md)
 - **More file Tools.** Delete, move, copy, new folders, patches across several files and notebook editing. [Tools](architecture/components/Tools.md)
 - **Agents can ask you.** A question with options, answered in the chat. [Tools](architecture/components/Tools.md)
+- **Readable web pages.** `web_fetch` extracts main content as Markdown, keeps a short-lived page cache and names a refused redirect host. [Tools](architecture/components/Tools.md)
+- **Owner control in Teams.** You can override failed, exhausted or cancelled Team work, including reopening cancelled work that never ran; the record keeps the reason and actor. [Teams](architecture/Teams.md)
 - **History recall for every model source.** Claude, Codex and the others can search TesseractUI's exact history too. [VCM](architecture/context/Virtual-Context-Management.md)
 - **Thinking, shown.** Where a model exposes its thinking, the chat shows it and how long it took.
 - **Team Steward.** Software that keeps the Lead's bookkeeping, with no extra model. [Teams](architecture/Teams.md)

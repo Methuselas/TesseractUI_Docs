@@ -12,7 +12,7 @@ Libraries are opened by name and version through one catalogue in [Exec](../Exec
 | --- | --- | --- |
 | Workspace | Reads, searches, writes and edits files, and runs commands, inside the folders a chat is allowed to use | Yes |
 | Git | Inspects a repository, its history and its differences, read-only, without needing a Git installation | Yes |
-| Web | Fetches a page or searches, within set destinations and size limits | Yes |
+| Web | Fetches a page's main content as bounded Markdown (with a short-lived page cache) or searches, within set destinations and size limits | Yes |
 | DataTypes | Reads, views, converts, creates and edits documents, spreadsheets, presentations, PDFs and archives through the shared [DataTypes](DataTypes.md) service | Yes |
 | Code | Asks [language servers you configure](Tools.md#code-intelligence) about the project's code | Yes |
 | File Transfer | Hands one verified file from the workspace to you in the chat | Yes |

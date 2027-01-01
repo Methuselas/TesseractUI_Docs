@@ -50,7 +50,7 @@ Every model source can call Tesseract's own Tools, but only what is allowed:
 
 Provider-native permissions stay separate from Tesseract Tool access; native and Host approvals are not unified.
 
-**Web search** is configured in **Settings → Web search**: enable the contained engine sources you want (RustXNG catalog identities are discovered, not hard-coded), optionally add a Brave or Exa API key (stored write-only/protected), and set **Blocked sites** or **Only these sites** (applied to results and fetch, never a grant). No engine is enabled by default; failures report honest statuses such as `no_engines_enabled` or `authentication_required`.
+**Web search and fetch** are configured in **Settings → Web search**: enable the contained engine sources you want (RustXNG catalog identities are discovered, not hard-coded), optionally add a Brave or Exa API key (stored write-only/protected), and set **Blocked sites** or **Only these sites** (applied to results and fetch, never a grant). No engine is enabled by default; failures report honest statuses such as `no_engines_enabled` or `authentication_required`. `web_fetch` extracts the page's main readable content as untrusted Markdown, keeps a short-lived copy (at most 5 minutes; `Cache-Control` can shorten it or forbid storing it), reports redirect outcomes (a refused redirect names only its host), and rechecks destination rules on every reuse.
 
 Tools also depend on the chat situation: a Team Tool is only offered to a Team member, Objective Tools only while an Objective or delegated assignment applies, and command Tools need command access and a project folder. External MCP servers and plugins add their own tools under their own grants; those names come from the server or plugin, not from this list.
 
@@ -135,7 +135,7 @@ Automatic in chats, subject to the access level. Read Tools can inspect files, a
 | Tool | What it does |
 | --- | --- |
 | `web_search` | Search through engines enabled in Settings → Web search (contained RustXNG sources, optional Brave/Exa API keys); blocked/only-these-sites lists apply. |
-| `web_fetch` | Fetch and extract a web page within destination and size limits; blocked/only-these-sites lists apply; no JavaScript rendering. |
+| `web_fetch` | Fetch and extract a web page's main readable content as bounded untrusted Markdown; short-lived page cache with destination rechecks; refused redirect names the host; blocked/only-these-sites lists apply; no JavaScript rendering. |
 | `generate_image` | Ask your chosen image route (built-in engine, API or ComfyUI) for an image. |
 | `send_file` | Put a verified workspace file in the chat for you to download. |
 
@@ -180,8 +180,8 @@ These appear only when the matching context exists:
 | `work_read` | DLPFC work record is On, outside Group Chat | Read the current job, purpose, Objective position and saved activity. |
 | `work_update` | DLPFC work record is On, outside Group Chat | Set the current purpose and next step. |
 | `work_job` | DLPFC work record is On, outside Group Chat | Start a new job or resume a set-aside job. |
-| `work_note` | DLPFC work record is On, outside Group Chat | Record a decision or a ruled-out approach with exact evidence references. |
-| `work_constraint` | DLPFC work record is On, outside Group Chat | Record a simple Owner-stated constraint for the job or chat. |
+| `work_note` | DLPFC work record is On, outside Group Chat | Record a decision or a ruled-out approach for the current job with exact evidence references. |
+| `work_constraint` | DLPFC work record is On, outside Group Chat | Record a simple rule from your own message for the job or chat; calls that would break it are held for your decision. |
 
 ### Conversation history and context (3)
 

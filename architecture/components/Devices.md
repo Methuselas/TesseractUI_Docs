@@ -23,7 +23,7 @@ A Device does not pretend that all systems are alike. If one provider reports an
 
 | Device | Purpose |
 | --- | --- |
-| Web | Bounded page retrieval; search through a contained RustXNG/SearXNG-compatible engine or hosted Brave/Exa with Owner API keys (protected write-only); blocked and only-these-sites lists |
+| Web | Bounded page retrieval with main-content extraction, a short-lived page cache and redirect-host reporting; search through a contained RustXNG/SearXNG-compatible engine or hosted Brave/Exa with Owner API keys (protected write-only); blocked and only-these-sites lists |
 | WebAssembly | Runs Devices built with the SDK in a sandbox |
 | Image | Image APIs, your own image server and [ComfyUI](../../guides/Image-Generation.md) |
 | Speech | Speech to text and text to speech on your computer |
