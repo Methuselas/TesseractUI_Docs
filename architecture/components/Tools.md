@@ -30,7 +30,7 @@ flowchart LR
 | Commands | `run`, `run_output`, background commands and `run_monitor` | Two minutes by default and ten at most in the foreground; background commands up to two hours. `run_monitor` waits up to a minute for new output |
 | Code | `code_intelligence` | Definitions, references, implementations, hover text and diagnostics from [language servers you configure](#code-intelligence) |
 | Git | `git_inspect`, `git_history`, `git_diff` | Read-only |
-| Web | `web_search`, `web_fetch` | Search runs through a contained, configurable engine |
+| Web | `web_search`, `web_fetch` | Search runs through a contained engine you enable (RustXNG/sources) or an optional hosted Brave/Exa API key; blocked and only-these-sites lists narrow results and fetch |
 | Reading files | `inspect`, `view_image`, `view_pdf`, `read_document`, `read_sheet`, `find_rows`, `list_archive` and others | Through [DataTypes](DataTypes.md) |
 | Making and changing files | `convert`, `create_document`, `edit_document`, `create_sheet`, `edit_sheet`, `extract_archive`, `create_archive` and others | Through [DataTypes](DataTypes.md) |
 | Delivery | `send_file` | Puts a file in the chat for you to download, on the phone too |
@@ -56,27 +56,40 @@ Background commands carry on while the conversation continues. One conversation 
 
 The tool never edits a file, but a language server runs as your Windows account and may execute what a project tells its toolchain to. It therefore counts as a changing Tool: Read only does not offer it, and Ask for Approval asks first. Idle servers are stopped, and one that keeps failing is not restarted for a while.
 
+## Web search
+
+`web_search` runs through the contained Web engine: search source identities and locales come from that engine's own catalog, never from a hard-coded list. In **Settings → Web search** you choose which sources are enabled and may add one or both hosted providers, **Brave** (`braveapi`) and **Exa** (`exaapi`), by entering your API key. Keys are stored write-only in the Host's protected credential store and are never shown again; a missing or refused key reports `authentication_required` instead of pretending results exist. A failed search has its own honest summary and never reads as snippets.
+
+- **Blocked sites** and **Only these sites** narrow search results and `web_fetch`; they never grant a destination and do not change which engines are contacted.
+- No engine is enabled by default, and TesseractUI chooses no silent default endpoint. On a fresh data root `web_search` reports that no engine is selected until you configure the Web tools/search backend. A SearXNG-compatible configured endpoint is also supported through the Web configuration.
+- `web_search`/`web_fetch` stay declared changing/Write Tools; no JavaScript rendering or browser is used; there is no new egress permission.
+
 ## Three access levels
 
 | Level | What the Agent may do |
 | --- | --- |
-| **Read only** | Use Tools that read. Nothing changes files or sends anything |
-| **Ask for Approval** | Work normally, and ask you before it changes files, runs commands or uses other folders |
-| **Full access** | Use every Tool that the Agent has been given, including running commands as your Windows account |
+| **Read only** | Only Tools that read. No file changes, commands, web search or web fetch |
+| **Ask for Approval** | Every Tool the Agent has been granted; asks you before a file change, a command, a web search/fetch or another folder |
+| **Full access** | Every Tool the Agent has been granted without asking, including commands run as your Windows account (not sandboxed) |
 
-The levels mean the same for Local, Claude Code, Codex and OpenCode sessions. Local Agents start with Full access and provider Agents start with Read only, unless you choose otherwise. Full access is not sandboxed: commands run with your own Windows permissions. [Permissions and approvals](../Security.md) has the details.
+The levels mean the same for Local, Claude Code, Codex and OpenCode sessions. Local Agents start with Full access and provider Agents start with Read only, unless you choose otherwise. **Tool access limits Tesseract's own Tools only**; the provider's own permission setting separately governs the provider's tools. [Permissions and approvals](../Security.md) has the details.
 
 ## Tesseract Tools and provider tools
 
-Claude Code, Codex and OpenCode bring tools of their own. TesseractUI offers its Tools beside them and asks the model to prefer them, because they carry the same permissions, records and history whichever Model is working. Provider tools keep the provider's own permission settings.
+Claude Code, Codex and OpenCode bring tools of their own. Each **Model** has a **Use Tesseract Tools** box (in the Model editor); it is off by default for existing Models, so an existing frontier Model uses its own tools until you tick it. Local Models have no native tools and always use Tesseract's; Antigravity has no box and is unchanged.
+
+- **Box on:** Tesseract's Tools are used wherever Tesseract has the matching Tool, and the provider's duplicate Tools are switched off. What only the provider has stays: Claude Code keeps its sub-agent Tool, Codex keeps its own MCP servers while shell/web search are off and its sandbox is read-only with approval never (`apply_patch` and `view_image` cannot be removed), OpenCode's own read/search/edit/shell/web/question/skill tools are denied while `subagent` and its MCP servers stay. Tesseract's Tool access still limits what Tesseract's Tools may do.
+- **Box off:** the provider's own Tools are used for file, shell, web and Git work, and Tesseract withholds its overlapping Tools (`NATIVE_TOOLS_DO`) from that turn. Group Chat and closed turns keep Tesseract's Tools when the provider cannot use its own. Ticking the box is recommended when you want one permission control, Tesseract's records/history and cross-Engine consistency; unticked Claude Code Models gain Claude Code's own file, shell and web Tools (its prompts-off permission mode decides what runs).
+- The provider's own Tools keep the provider's own permission settings; Tesseract does not claim native and Host approvals are unified. Tool access only limits Tesseract's Tools and never grants a Tool the Agent lacks.
 
 | Model source | Tesseract Tools |
 | --- | --- |
-| Local | Yes; checked live |
-| Claude Code | Yes; checked live |
-| Codex | Yes; checked live |
-| OpenCode | Yes; checked live |
-| Antigravity | Yes; checked live |
+| Local | Always Tesseract's; checked live; no box |
+| Claude Code | Yes; checked live for Tesseract tool delivery; the Use Tesseract Tools box's unticked/ticked account states are not yet live-qualified |
+| Codex | Yes; checked live for Tesseract tool delivery; the box's unticked/ticked account states are not yet live-qualified |
+| OpenCode | Yes; Tesseract tool delivery accepted after live checks (lists 21 Tools, calls, refusals, Stop at approval, Stop running command, timeout, five identical refusals). With the box ticked live runs used Tesseract Tools 3/3; box unticked used OpenCode's own read/glob in the run completed (other unticked runs hit the free usage limit). OpenCode's Code Mode validates arguments before Tesseract sees them |
+| Antigravity | Always offered through its per-turn loopback MCP server; native side-effect Tools denied; checked live with known limits: the Antigravity model reports no declaration for `run`, `pdf_edit`, `plan_update` or `transform_image`, and agy abandons an MCP call after 3 minutes |
+| Anthropic API | No Tesseract Tools in the current native adapter (deferred) |
 
 ## When a model gets stuck
 
@@ -86,7 +99,7 @@ Tool definitions take up context too, so an Agent only sees the Tools that apply
 
 ## In the conversation
 
-Consecutive calls are grouped under one collapsible heading with counts and status. Open a call to see what was asked, what came back and how long it took. Thinking that the provider exposes has its own group.
+Consecutive Tool calls are grouped under one collapsible heading with counts and status; the function name appears once under that grouping, not repeated in the heading. Open a call to see what was asked, what came back and how long it took. Thinking that the provider exposes has its own group and shows a single overall state (in progress, completed or failed), never both completed and in progress at once.
 
 ## Parallel reading pilot
 
@@ -110,4 +123,4 @@ Built-in Tools are compiled into the application today. The goal is that they ar
 
 Computer Control, in which an Agent operates other applications, is a proposal.
 
-**Status:** built-in Tools are implemented and used daily. The shared Tool contract, results, refusals and approvals have been accepted. The final cross-provider qualification has passed on the Development build and awaits acceptance. Outside MCP servers and legacy plugin tools are implemented in development builds; Release application qualification and final acceptance are pending.
+**Status:** built-in Tools are implemented and used daily. The shared Tool contract, results, refusals and approvals have been accepted; OpenCode live checks (lists, calls, refusals, Stop at approval, Stop/timeout, five identical refusals) were accepted and BUG-0367 (OpenCode importing a legacy user `auth.json` into the per-Model database) is fixed by per-Model OpenCode data/state folders and credential-row cleanup. The per-Model Use Tesseract Tools box, hosted Brave/Exa search keys and only-these-sites filtering are implemented in the current release candidate; hosted live search with a real key and packaged Settings checks remain to be qualified. Antigravity live checks passed with the limitations listed above. Outside MCP servers and legacy plugin tools are implemented in development builds; Release application qualification and final acceptance are pending.

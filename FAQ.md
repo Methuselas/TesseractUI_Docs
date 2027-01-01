@@ -66,7 +66,7 @@ Yes, in development builds. Your phone's browser connects to your own computer o
 
 ## Does an Agent do things without asking me?
 
-That is your choice. Each chat can be Read only, Ask for Approval or Full access. With Full access, commands run under your own Windows account, without a sandbox. [Security](architecture/Security.md)
+That is your choice. Tool access (Read only, Ask for Approval or Full access) can be set per Model, Agent or chat and limits Tesseract's own Tools. Each frontier Model also has a per-Model **Use Tesseract Tools** box (off by default) that chooses between Tesseract's Tools and the provider's own. With Full access, commands run under your own Windows account, without a sandbox. [Security](architecture/Security.md)
 
 ## Does local-first mean that nothing leaves my computer?
 

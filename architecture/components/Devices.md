@@ -13,8 +13,8 @@ A Device does not pretend that all systems are alike. If one provider reports an
 | llama-swap | The managed llama.cpp runtime, or a llama-swap / llama-server you run yourself | Working |
 | Claude | Claude Code | Working |
 | Codex | Codex | Working |
-| OpenCode | OpenCode, with an option to allow free models only | Working |
-| Antigravity | Antigravity | Native Host adapter with Tesseract Tools; final qualification pending |
+| OpenCode | OpenCode, with an option to allow free models only | Working. Each Model gets its own data/state folders beside its `opencode.db`; a legacy user `auth.json` cannot override the Model's key (BUG-0367 fixed) |
+| Antigravity | Antigravity | Native Host adapter with Tesseract Tools; live checked with known limits (model omits declarations for `run`, `pdf_edit`, `plan_update`, `transform_image`; MCP tool calls time out at 3 minutes); final qualification pending |
 | Anthropic API | The Anthropic Messages API directly | Native Host adapter is the production path; packaged SDK component built; Tesseract tool loop pending |
 | Flyx | A Flyx server that TesseractUI manages, or one you run yourself | Host-managed server and packaged SDK Device implemented; install, restart and packaged turns pass; live server/model qualification pending |
 | Strata | A Strata server, through a packaged WebAssembly component | Packaged SDK Device implemented; install, restart and installed control tests pass; live server qualification pending |
@@ -23,7 +23,7 @@ A Device does not pretend that all systems are alike. If one provider reports an
 
 | Device | Purpose |
 | --- | --- |
-| Web | Bounded page retrieval, and search through a contained SearXNG-compatible engine |
+| Web | Bounded page retrieval; search through a contained RustXNG/SearXNG-compatible engine or hosted Brave/Exa with Owner API keys (protected write-only); blocked and only-these-sites lists |
 | WebAssembly | Runs Devices built with the SDK in a sandbox |
 | Image | Image APIs, your own image server and [ComfyUI](../../guides/Image-Generation.md) |
 | Speech | Speech to text and text to speech on your computer |

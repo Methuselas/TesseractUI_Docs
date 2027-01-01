@@ -19,7 +19,7 @@ TesseractUI is a desktop workbench for AI Agents. Your conversations, files, ins
 - **Sets up the server for you.** A guided page installs llama.cpp, Flyx or Strata, adds a model and starts it. [Internal Llama Server](architecture/inference/Internal-Llama-Server.md#guided-setup)
 - **Draws images.** With a built-in engine, an image API or your own ComfyUI. [Image generation](guides/Image-Generation.md)
 - **Keeps its place.** A work record shows what an Agent is doing and catches it repeating itself. [DLPFC](architecture/context/DLPFC.md)
-- **Asks before it acts.** Choose Read only, Ask for Approval or Full access for each chat. [Security](architecture/Security.md)
+- **Asks before it acts.** Choose Tool access (Read only, Ask for Approval or Full access) per Model, Agent or chat, and per Model choose whether it uses Tesseract's Tools or the provider's own. [Security](architecture/Security.md)
 - **Uses the tools you already have.** Add outside MCP servers or import legacy Codex, Claude Code and OpenCode plugins, with explicit grants, a contained worker for OpenCode JS/TS plugins, and the same approvals and history as built-in Tools. [Tools](architecture/components/Tools.md)
 - **Works as a Team.** A Lead plans and assigns work to other Agents, each with its own model and role. [Teams](architecture/Teams.md)
 - **Shows its context.** The Context HUD shows how full the window is and what is in it, while older work stays available in the exact history. [Virtual Context Management](architecture/context/Virtual-Context-Management.md)

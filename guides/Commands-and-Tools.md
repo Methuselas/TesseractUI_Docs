@@ -43,6 +43,15 @@ Every model source can call Tesseract's own Tools, but only what is allowed:
 - **Ask for Approval** offers the Agent's Tools and asks you before a change, a command, web access or a use of another folder.
 - **Full access** offers the Agent's granted Tools without asking. Commands run as your Windows account without a sandbox.
 
+**Tool access limits Tesseract's own Tools only.** Each Model also has a **Use Tesseract Tools** box in the Model editor (off by default for existing Claude Code, Codex and OpenCode Models; Local has no box and always uses Tesseract's; Antigravity has no box):
+
+- **On:** Tesseract's Tools replace the provider's duplicate Tools (file, shell, web, Git); provider-only Tools stay. Tesseract Tool access still limits what Tesseract's Tools may do.
+- **Off:** the Model uses its provider's own Tools; Tesseract withholds its overlapping Tools for that turn (Group Chat and closed turns keep Tesseract's Tools). Unticked Claude Code Models get Claude Code's own file, shell and web Tools.
+
+Provider-native permissions stay separate from Tesseract Tool access; native and Host approvals are not unified.
+
+**Web search** is configured in **Settings → Web search**: enable the contained engine sources you want (RustXNG catalog identities are discovered, not hard-coded), optionally add a Brave or Exa API key (stored write-only/protected), and set **Blocked sites** or **Only these sites** (applied to results and fetch, never a grant). No engine is enabled by default; failures report honest statuses such as `no_engines_enabled` or `authentication_required`.
+
 Tools also depend on the chat situation: a Team Tool is only offered to a Team member, Objective Tools only while an Objective or delegated assignment applies, and command Tools need command access and a project folder. External MCP servers and plugins add their own tools under their own grants; those names come from the server or plugin, not from this list.
 
 ## Built-in Tools
@@ -125,8 +134,8 @@ Automatic in chats, subject to the access level. Read Tools can inspect files, a
 
 | Tool | What it does |
 | --- | --- |
-| `web_search` | Search through your configured search engine. |
-| `web_fetch` | Fetch and extract a web page within destination and size limits. |
+| `web_search` | Search through engines enabled in Settings → Web search (contained RustXNG sources, optional Brave/Exa API keys); blocked/only-these-sites lists apply. |
+| `web_fetch` | Fetch and extract a web page within destination and size limits; blocked/only-these-sites lists apply; no JavaScript rendering. |
 | `generate_image` | Ask your chosen image route (built-in engine, API or ComfyUI) for an image. |
 | `send_file` | Put a verified workspace file in the chat for you to download. |
 
