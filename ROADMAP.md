@@ -29,7 +29,7 @@ This page shows what works, what is being built and what comes later. It contain
 | Guided server setup | Built; being tested |
 | Image generation | API and own-server routes working. Built-in engine and ComfyUI control built; being tested |
 | DLPFC work record | Working. Silent by default |
-| SDK | In development. First two steps done |
+| SDK | In development. Device and Tool packages work; not published |
 | Interface | Redesign in progress |
 | Memory, Avatars, Computer Control | In design |
 
@@ -79,8 +79,10 @@ This is the long-term shape of TesseractUI. Devices, Libraries, Tools, DataTypes
 | --- | --- |
 | Shared SDK contracts | Done |
 | The application uses those contracts | Done |
-| Devices as packages | In progress |
-| Libraries, Tools, DataTypes and Commodities as packages | Planned |
+| Loading packaged code safely | Done |
+| Devices as packages | Working; release-build check pending |
+| Tools as packages | Working through the API; no screen yet |
+| Libraries, DataTypes and Commodities as packages | Planned |
 | Publishing every built-in component through the SDK and removing it from the executable | Planned |
 | Publishing the SDK | Planned |
 

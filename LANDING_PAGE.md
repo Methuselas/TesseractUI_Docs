@@ -11,7 +11,7 @@ The [website](https://methuselas.github.io/TesseractUI_Docs/) is `index.html`. T
 | Context | Context, under glass. | The Context HUD, and the four levels of VCM. |
 | Teams | Give the work to a Team. | Tasks, Plan, Group Chat, Members and Activity. |
 | Phone | Walk away. Stay in charge. | Chats and approvals in your phone's browser. |
-| Components | Built like an Amiga. Open like one, too. | Drop-in WebAssembly components. Only Devices can load as packages today, and that is not finished. |
+| Components | Built like an Amiga. Open like one, too. | Drop-in WebAssembly components. Today Device packages run and Tool packages can be switched on; the rest is not finished. |
 | Identity | The Agent is the application. The model is the engine of thought. | Agent, Archetype, Avatar, Model and Skill. |
 | DLPFC | An Agent that keeps its place. | Working in development builds. Silent by default. |
 | Server and images | Set it up. Draw with it. | Guided server setup and image generation. Built, still being tested. |

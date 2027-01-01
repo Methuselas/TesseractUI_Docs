@@ -34,7 +34,7 @@ Take "search the web" as an example:
 - The *Web Device* makes the network connection.
 - A research *Skill* might tell the Agent how to judge the sources it finds.
 
-The separation lets each part be replaced or tested alone. It is also what makes the [SDK](../../sdk/Overview.md) possible: Libraries, DataTypes, Tools, Devices, Commodities and plain Agent Skills are the six kinds of component that a contributor will be able to package. That is the target: the first five have a package format, only Devices can run from one. Plain Skills are not packaged: they stay folders with a `SKILL.md`. SkillForge skillsets are built with PASS, not with the SDK.
+The separation lets each part be replaced or tested alone. It is also what makes the [SDK](../../sdk/Overview.md) possible: Libraries, DataTypes, Tools, Devices, Commodities and plain Agent Skills are the six kinds of component that a contributor will be able to package. That is the target: the first five have a package format; Device packages run, and Tool packages can be switched on as narrower names for built-in functions. Plain Skills are not packaged: they stay folders with a `SKILL.md`. SkillForge skillsets are built with PASS, not with the SDK.
 
 ## One file each, eventually
 
