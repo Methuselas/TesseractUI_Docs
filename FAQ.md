@@ -44,6 +44,10 @@ The Agent does the work and holds the permissions. The Archetype is its role, fo
 
 A Tool is something an Agent can do. A Skill is know-how. A DataType understands a file format. [Components](architecture/components/Overview.md)
 
+## Is there a list of commands and Tools?
+
+Yes. `/compact` is the one prompt command you type; most other work is done by asking in plain language and letting the model call its Tools. [Commands and Tools](guides/Commands-and-Tools.md) lists the command and all 76 built-in Tool functions by group.
+
 ## Can I build my own components?
 
 Not yet. The [SDK](sdk/Overview.md) is in development. It is meant to cover Tools, Libraries, DataTypes, Devices, Commodities and plain Agent Skills; SkillForge skillsets are built with PASS instead. Today you can already add a Skill folder.

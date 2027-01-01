@@ -86,6 +86,7 @@ It is built on a much larger computer, Unicron: an i9 14400k with an RTX 4090 an
 | [Internal Llama Server](architecture/inference/Internal-Llama-Server.md) | Local models without the setup |
 | [Local and remote inference](guides/Inference.md) | Which to choose, and hardware |
 | [Image generation](guides/Image-Generation.md) | The built-in engine, APIs and ComfyUI |
+| [Commands and Tools](guides/Commands-and-Tools.md) | What you can type in a chat, and every built-in Tool |
 | [Phone access](guides/Phone-Access.md) | Using TesseractUI from your phone |
 
 ## Our mission

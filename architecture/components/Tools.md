@@ -2,7 +2,7 @@
 
 [Architecture](../Overview.md) · [Components](Overview.md) · [Permissions and approvals](../Security.md)
 
-A Tool lets a model ask for something to be done, instead of describing how it would be done. The application checks the request, does the work and returns the result.
+A Tool lets a model ask for something to be done, instead of describing how it would be done. The application checks the request, does the work and returns the result. [Commands and Tools](../../guides/Commands-and-Tools.md) is the plain-language cheat sheet of every built-in Tool function and what you can type in a chat.
 
 ```mermaid
 flowchart LR
